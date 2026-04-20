@@ -1,186 +1,201 @@
-{% extends "base.html" %}
-
-{% block title %}Resource Requests - Disaster Management System{% endblock %}
-
-{% block content %}
-<div class="container">
-    <div class="row mb-4">
-        <div class="col-md-8">
-            <h2><i class="fas fa-hands-helping text-primary me-2"></i>Resource Requests</h2>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resource Requests — Guardian</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+    <script>
+        tailwind.config = { theme: { extend: { colors: {
+            brand:{50:'#f0f9fb',100:'#d9eff3',200:'#9ED3DC',300:'#6dbfcc',500:'#2a8fa0',700:'#175460',900:'#0b2830'},
+            ink:'#1A2526',muted:'#5C6E70',soft:'#8FA5A8',rule:'#D8E5E7',bg:'#F4F7F7',
+            warn:'#E07B39',ok:'#3D9B6A',danger:'#C0392B',
+        }, fontFamily:{sans:['Inter','sans-serif'],display:['Space Grotesk','sans-serif']} } } }
+    </script>
+    <style>
+        .msym{font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;font-size:20px;line-height:1;display:inline-block;white-space:nowrap;direction:ltr;-webkit-font-smoothing:antialiased;font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;}
+        .msym.fill{font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;}
+        body{font-family:'Inter',sans-serif;background:#F4F7F7;color:#1A2526;}
+        h1,h2,h3,h4,h5,h6{font-family:'Space Grotesk',sans-serif;}
+        ::-webkit-scrollbar{width:5px;}::-webkit-scrollbar-thumb{background:#9ED3DC;border-radius:3px;}
+        dialog::backdrop{background:rgba(26,37,38,0.5);}
+        .hover\:bg-white\/10:hover { background-color: rgba(255,255,255,0.10); }
+        .bg-brand-200\/20 { background-color: rgba(158,211,220,0.20); }
+    </style>
+</head>
+<body class="min-h-screen flex overflow-x-hidden">
+    <aside class="w-60 shrink-0 bg-ink min-h-screen flex flex-col fixed left-0 top-0 z-40 hidden md:flex">
+        <div class="px-5 py-5 border-b border-white/10 flex items-center gap-3">
+            <div class="w-8 h-8 rounded-lg bg-brand-200 flex items-center justify-center"><span class="msym fill text-brand-900" style="font-size:16px">crisis_alert</span></div>
+            <span class="font-display font-bold text-white text-base">Guardian</span>
         </div>
-        <div class="col-md-4 text-end">
-            <a href="{{ url_for('add_resource_request') }}" class="btn btn-primary">
-                <i class="fas fa-plus me-1"></i> New Request
-            </a>
+        <nav class="flex-1 px-3 py-4 space-y-0.5 overflow-y-auto">
+            <a href="{{ url_for('dashboard') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/60 hover:text-white hover:bg-white/10 font-medium text-sm transition-colors"><span class="msym" style="font-size:18px">dashboard</span> Dashboard</a>
+            <a href="{{ url_for('disasters') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/60 hover:text-white hover:bg-white/10 font-medium text-sm transition-colors"><span class="msym" style="font-size:18px">crisis_alert</span> Disasters</a>
+            <a href="{{ url_for('hospitals') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/60 hover:text-white hover:bg-white/10 font-medium text-sm transition-colors"><span class="msym" style="font-size:18px">local_hospital</span> Hospitals</a>
+            <a href="{{ url_for('ration_shops') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/60 hover:text-white hover:bg-white/10 font-medium text-sm transition-colors"><span class="msym" style="font-size:18px">storefront</span> Ration Shops</a>
+            <a href="{{ url_for('volunteers') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/60 hover:text-white hover:bg-white/10 font-medium text-sm transition-colors"><span class="msym" style="font-size:18px">group</span> Volunteers</a>
+            <a href="{{ url_for('emergency_contacts') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/60 hover:text-white hover:bg-white/10 font-medium text-sm transition-colors"><span class="msym" style="font-size:18px">contact_phone</span> Emergency</a>
+            <a href="{{ url_for('resource_requests') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-brand-200/20 text-brand-200 font-semibold text-sm"><span class="msym fill" style="font-size:18px">inventory_2</span> Requests</a>
+        </nav>
+        <div class="px-3 py-4 border-t border-white/10 space-y-0.5">
+            <a href="{{ url_for('add_resource_request') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-brand-200 text-brand-900 font-semibold text-sm hover:bg-brand-300 transition-colors"><span class="msym fill" style="font-size:18px">add_circle</span> New Request</a>
+            <a href="{{ url_for('logout') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/50 hover:text-white hover:bg-white/10 font-medium text-sm transition-colors"><span class="msym" style="font-size:18px">logout</span> Logout</a>
         </div>
+    </aside>
+
+    <div class="flex-1 md:ml-60 flex flex-col min-h-screen">
+        <header class="bg-white border-b border-rule px-6 py-4 flex items-center justify-between sticky top-0 z-30">
+            <div>
+                <h1 class="font-display font-bold text-xl text-ink">Resource Requests</h1>
+                <p class="text-muted text-xs mt-0.5">
+                    {% set pending_n = requests|selectattr('status','equalto','pending')|list|length %}
+                    {{ pending_n }} pending · {{ requests|length }} total
+                </p>
+            </div>
+            <div class="flex items-center gap-3">
+                <div class="relative hidden md:block">
+                    <span class="msym absolute left-3 top-1/2 -translate-y-1/2 text-muted" style="font-size:16px">search</span>
+                    <input id="search" type="text" placeholder="Search requests…" class="pl-9 pr-4 py-2 rounded-lg border border-rule bg-bg text-sm text-ink focus:outline-none focus:border-brand-300 w-52 transition-all">
+                </div>
+                <select id="filter-status" class="px-3 py-2 rounded-lg border border-rule bg-white text-sm text-ink focus:outline-none focus:border-brand-300">
+                    <option value="">All statuses</option>
+                    <option value="pending">Pending</option>
+                    <option value="approved">Approved</option>
+                    <option value="delivered">Delivered</option>
+                </select>
+                <a href="{{ url_for('add_resource_request') }}" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-ink text-white text-sm font-semibold hover:bg-brand-900 transition-colors">
+                    <span class="msym fill" style="font-size:16px">add</span> New
+                </a>
+            </div>
+        </header>
+
+        <main class="flex-1 p-6 space-y-5">
+            {% with messages = get_flashed_messages() %}{% if messages %}{% for m in messages %}
+                <div class="flex items-center gap-3 px-4 py-3 rounded-xl bg-ok/10 border border-ok/20 text-ok text-sm"><span class="msym fill" style="font-size:18px">check_circle</span> {{ m }}</div>
+            {% endfor %}{% endif %}{% endwith %}
+
+            <div class="bg-white rounded-2xl border border-rule overflow-hidden">
+                {% if requests %}
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm">
+                        <thead>
+                            <tr class="bg-bg text-muted text-xs uppercase tracking-wider border-b border-rule">
+                                <th class="px-6 py-3 text-left font-semibold">ID</th>
+                                <th class="px-6 py-3 text-left font-semibold">Type</th>
+                                <th class="px-6 py-3 text-left font-semibold">Location</th>
+                                <th class="px-6 py-3 text-left font-semibold">Requestor</th>
+                                <th class="px-6 py-3 text-left font-semibold">Date</th>
+                                <th class="px-6 py-3 text-left font-semibold">Status</th>
+                                <th class="px-6 py-3 text-right font-semibold">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbody" class="divide-y divide-rule">
+                            {% for r in requests %}
+                            <tr class="rrow hover:bg-bg/60 transition-colors"
+                                data-search="{{ ('#req-'~r.id~' '~r.resource_type~' '~r.location~' '~r.requestor_name~' '~r.status)|lower }}"
+                                data-status="{{ r.status }}">
+                                <td class="px-6 py-4 text-muted font-mono text-xs">#{{ r.id }}</td>
+                                <td class="px-6 py-4 font-semibold text-ink capitalize">{{ r.resource_type|replace('_',' ')|title }}</td>
+                                <td class="px-6 py-4 text-muted">{{ r.location }}</td>
+                                <td class="px-6 py-4 text-muted">{{ r.requestor_name }}</td>
+                                <td class="px-6 py-4 text-muted text-xs">{{ r.date_requested.strftime('%b %d, %Y') }}</td>
+                                <td class="px-6 py-4">
+                                    {% if r.status == 'pending' %}
+                                        <span class="px-2.5 py-1 rounded-full bg-warn/10 text-warn text-xs font-bold">Pending</span>
+                                    {% elif r.status == 'approved' %}
+                                        <span class="px-2.5 py-1 rounded-full bg-brand-200/30 text-brand-700 text-xs font-bold">Approved</span>
+                                    {% else %}
+                                        <span class="px-2.5 py-1 rounded-full bg-ok/10 text-ok text-xs font-bold">Delivered</span>
+                                    {% endif %}
+                                </td>
+                                <td class="px-6 py-4 text-right">
+                                    <div class="flex items-center justify-end gap-1">
+                                        <button onclick="document.getElementById('rdlg-{{ r.id }}').showModal()" class="p-1.5 rounded-lg text-muted hover:text-brand-500 hover:bg-brand-200/20 transition-colors" title="Details">
+                                            <span class="msym" style="font-size:18px">open_in_new</span>
+                                        </button>
+                                        {% if current_user.role == 'admin' and r.status == 'pending' %}
+                                        <form action="{{ url_for('approve_resource_request', id=r.id) }}" method="POST" class="inline">
+                                            <button type="submit" class="p-1.5 rounded-lg text-muted hover:text-ok hover:bg-ok/10 transition-colors" title="Approve">
+                                                <span class="msym" style="font-size:18px">check_circle</span>
+                                            </button>
+                                        </form>
+                                        {% elif current_user.role == 'admin' and r.status == 'approved' %}
+                                        <form action="{{ url_for('deliver_resource_request', id=r.id) }}" method="POST" class="inline">
+                                            <button type="submit" class="p-1.5 rounded-lg text-muted hover:text-brand-500 hover:bg-brand-200/20 transition-colors" title="Mark delivered">
+                                                <span class="msym" style="font-size:18px">local_shipping</span>
+                                            </button>
+                                        </form>
+                                        {% endif %}
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                <div class="px-6 py-3 bg-bg border-t border-rule">
+                    <span id="count-lbl" class="text-muted text-xs"></span>
+                </div>
+                {% else %}
+                <div class="py-16 text-center text-muted">No resource requests yet.</div>
+                {% endif %}
+            </div>
+        </main>
     </div>
 
-    <div class="row">
-        <!-- Filters -->
-        <div class="col-md-3 mb-4">
-            <div class="card shadow-sm">
-                <div class="card-header">
-                    <h5 class="mb-0">Filters</h5>
+    {% for r in requests %}
+    <dialog id="rdlg-{{ r.id }}" class="rounded-2xl border border-rule shadow-xl p-0 w-full max-w-md bg-white">
+        <div class="p-6">
+            <div class="flex items-start justify-between mb-4">
+                <div>
+                    <h3 class="font-display font-bold text-ink">#REQ-{{ r.id }}</h3>
+                    <p class="text-muted text-sm mt-0.5">{{ r.resource_type|title }} · {{ r.status|title }}</p>
                 </div>
-                <div class="card-body">
-                    <form method="GET" action="{{ url_for('resource_requests') }}">
-                        <div class="mb-3">
-                            <label class="form-label">Status</label>
-                            <div class="form-check">
-                                <input class="form-check-input" type="checkbox" name="status" value="pending" id="pending" checked>
-                                <label class="form-check-label" for="pending">
-                                    Pending
-                                </label>
-                            </div>
-                            <div class="form-check">
-                                <input class="form-check-input" type="checkbox" name="status" value="approved" id="approved">
-                                <label class="form-check-label" for="approved">
-                                    Approved
-                                </label>
-                            </div>
-                            <div class="form-check">
-                                <input class="form-check-input" type="checkbox" name="status" value="delivered" id="delivered">
-                                <label class="form-check-label" for="delivered">
-                                    Delivered
-                                </label>
-                            </div>
-                        </div>
-                        
-                        <div class="mb-3">
-                            <label class="form-label">Resource Type</label>
-                            <div class="form-check">
-                                <input class="form-check-input" type="checkbox" name="type" value="medical" id="medical">
-                                <label class="form-check-label" for="medical">
-                                    Medical
-                                </label>
-                            </div>
-                            <div class="form-check">
-                                <input class="form-check-input" type="checkbox" name="type" value="food" id="food">
-                                <label class="form-check-label" for="food">
-                                    Food & Water
-                                </label>
-                            </div>
-                            <div class="form-check">
-                                <input class="form-check-input" type="checkbox" name="type" value="shelter" id="shelter">
-                                <label class="form-check-label" for="shelter">
-                                    Shelter
-                                </label>
-                            </div>
-                            <div class="form-check">
-                                <input class="form-check-input" type="checkbox" name="type" value="other" id="other">
-                                <label class="form-check-label" for="other">
-                                    Other
-                                </label>
-                            </div>
-                        </div>
-                        
-                        <div class="d-grid">
-                            <button type="submit" class="btn btn-primary">Apply Filters</button>
-                        </div>
-                    </form>
-                </div>
+                <button onclick="this.closest('dialog').close()" class="p-1.5 rounded-lg text-muted hover:bg-bg transition-colors"><span class="msym" style="font-size:20px">close</span></button>
+            </div>
+            <dl class="space-y-3 text-sm">
+                <div class="flex gap-3"><dt class="text-muted w-28 shrink-0">Quantity</dt><dd class="text-ink font-medium">{{ r.quantity }}</dd></div>
+                <div class="flex gap-3"><dt class="text-muted w-28 shrink-0">Location</dt><dd class="text-ink font-medium">{{ r.location }}</dd></div>
+                <div class="flex gap-3"><dt class="text-muted w-28 shrink-0">Requestor</dt><dd class="text-ink font-medium">{{ r.requestor_name }}</dd></div>
+                <div class="flex gap-3"><dt class="text-muted w-28 shrink-0">Contact</dt><dd class="text-ink font-medium">{{ r.contact }}</dd></div>
+                <div class="flex gap-3"><dt class="text-muted w-28 shrink-0">Requested</dt><dd class="text-ink font-medium">{{ r.date_requested.strftime('%Y-%m-%d %H:%M') }}</dd></div>
+                {% if r.description %}
+                <div class="pt-3 border-t border-rule"><dt class="text-muted mb-1">Description</dt><dd class="text-ink leading-relaxed whitespace-pre-wrap">{{ r.description }}</dd></div>
+                {% endif %}
+            </dl>
+            <div class="flex gap-3 mt-6">
+                <button onclick="this.closest('dialog').close()" class="flex-1 py-2.5 rounded-xl border border-rule text-ink text-sm font-semibold hover:bg-bg transition-colors">Close</button>
+                {% if current_user.role == 'admin' and r.status == 'pending' %}
+                <form action="{{ url_for('approve_resource_request', id=r.id) }}" method="POST" class="flex-1">
+                    <button type="submit" class="w-full py-2.5 rounded-xl bg-ok text-white text-sm font-semibold hover:bg-green-700 transition-colors">Approve</button>
+                </form>
+                {% elif current_user.role == 'admin' and r.status == 'approved' %}
+                <form action="{{ url_for('deliver_resource_request', id=r.id) }}" method="POST" class="flex-1">
+                    <button type="submit" class="w-full py-2.5 rounded-xl bg-brand-500 text-white text-sm font-semibold hover:bg-brand-700 transition-colors">Mark Delivered</button>
+                </form>
+                {% endif %}
             </div>
         </div>
-        
-        <!-- Resource Requests Table -->
-        <div class="col-md-9">
-            <div class="card shadow-sm">
-                <div class="card-body">
-                    {% if requests %}
-                        <div class="table-responsive">
-                            <table class="table table-hover">
-                                <thead class="table-light">
-                                    <tr>
-                                        <th>Type</th>
-                                        <th>Quantity</th>
-                                        <th>Location</th>
-                                        <th>Requestor</th>
-                                        <th>Date</th>
-                                        <th>Status</th>
-                                        <th>Actions</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {% for request in requests %}
-                                        <tr>
-                                            <td>
-                                                {% if request.resource_type == 'medical' %}
-                                                    <span class="badge bg-danger">Medical</span>
-                                                {% elif request.resource_type == 'food' %}
-                                                    <span class="badge bg-success">Food & Water</span>
-                                                {% elif request.resource_type == 'shelter' %}
-                                                    <span class="badge bg-primary">Shelter</span>
-                                                {% else %}
-                                                    <span class="badge bg-secondary">{{ request.resource_type }}</span>
-                                                {% endif %}
-                                            </td>
-                                            <td>{{ request.quantity }}</td>
-                                            <td>{{ request.location }}</td>
-                                            <td>{{ request.requestor_name }}</td>
-                                            <td>{{ request.date_requested.strftime('%Y-%m-%d') }}</td>
-                                            <td>
-                                                {% if request.status == 'pending' %}
-                                                    <span class="badge bg-warning">Pending</span>
-                                                {% elif request.status == 'approved' %}
-                                                    <span class="badge bg-info">Approved</span>
-                                                {% elif request.status == 'delivered' %}
-                                                    <span class="badge bg-success">Delivered</span>
-                                                {% endif %}
-                                            </td>
-                                            <td>
-                                                <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#requestModal{{ request.id }}">
-                                                    <i class="fas fa-eye"></i> View
-                                                </button>
-                                                
-                                                {% if current_user.role == 'admin' and request.status == 'pending' %}
-                                                    <form action="{{ url_for('approve_resource_request', id=request.id) }}" method="POST" class="d-inline">
-                                                        <button type="submit" class="btn btn-sm btn-outline-success">
-                                                            <i class="fas fa-check"></i> Approve
-                                                        </button>
-                                                    </form>
-                                                {% endif %}
-                                            </td>
-                                        </tr>
-                                        
-                                        <!-- Modal for request details -->
-                                        <div class="modal fade" id="requestModal{{ request.id }}" tabindex="-1" aria-hidden="true">
-                                            <div class="modal-dialog">
-                                                <div class="modal-content">
-                                                    <div class="modal-header">
-                                                        <h5 class="modal-title">Resource Request Details</h5>
-                                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                                                    </div>
-                                                    <div class="modal-body">
-                                                        <h5>{{ request.resource_type }} Resources</h5>
-                                                        <p><strong>Quantity:</strong> {{ request.quantity }}</p>
-                                                        <p><strong>Location:</strong> {{ request.location }}</p>
-                                                        <p><strong>Requestor:</strong> {{ request.requestor_name }}</p>
-                                                        <p><strong>Contact:</strong> {{ request.contact }}</p>
-                                                        <p><strong>Date Requested:</strong> {{ request.date_requested.strftime('%Y-%m-%d %H:%M') }}</p>
-                                                        <p><strong>Status:</strong> {{ request.status }}</p>
-                                                        <p><strong>Description:</strong> {{ request.description }}</p>
-                                                    </div>
-                                                    <div class="modal-footer">
-                                                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                                                        {% if current_user.role == 'admin' and request.status == 'pending' %}
-                                                            <a href="#" class="btn btn-success">Approve Request</a>
-                                                        {% endif %}
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    {% endfor %}
-                                </tbody>
-                            </table>
-                        </div>
-                    {% else %}
-                        <div class="alert alert-info">
-                            <i class="fas fa-info-circle me-2"></i> No resource requests matching your filter criteria.
-                        </div>
-                    {% endif %}
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-{% endblock %} 
+    </dialog>
+    {% endfor %}
+
+    <script>
+    (function(){
+        var rows=document.querySelectorAll('.rrow'),search=document.getElementById('search'),
+            fst=document.getElementById('filter-status'),lbl=document.getElementById('count-lbl');
+        function apply(){
+            var q=(search&&search.value||'').toLowerCase(),st=fst&&fst.value||'',n=0;
+            rows.forEach(function(r){
+                var show=(!q||r.dataset.search.includes(q))&&(!st||r.dataset.status===st);
+                r.style.display=show?'':'none'; if(show)n++;
+            });
+            if(lbl)lbl.textContent='Showing '+n+' of '+rows.length+' requests';
+        }
+        [search,fst].forEach(function(el){if(el){el.addEventListener('input',apply);el.addEventListener('change',apply);}});
+        apply();
+    })();
+    </script>
+</body>
+</html>

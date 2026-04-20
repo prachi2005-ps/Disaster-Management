@@ -1,194 +1,252 @@
-{% extends "base.html" %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard — Guardian</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: { 50:'#f0f9fb', 100:'#d9eff3', 200:'#9ED3DC', 300:'#6dbfcc', 500:'#2a8fa0', 700:'#175460', 900:'#0b2830' },
+                        ink:'#1A2526', muted:'#5C6E70', soft:'#8FA5A8', rule:'#D8E5E7', bg:'#F4F7F7',
+                        warn:'#E07B39', ok:'#3D9B6A', danger:'#C0392B',
+                    },
+                    fontFamily: { sans:['Inter','sans-serif'], display:['Space Grotesk','sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        .msym { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; font-size:20px; line-height:1; display:inline-block; white-space:nowrap; direction:ltr; -webkit-font-smoothing:antialiased; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24; }
+        .msym.fill { font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24; }
+        body { font-family:'Inter',sans-serif; background:#F4F7F7; color:#1A2526; }
+        h1,h2,h3,h4,h5,h6 { font-family:'Space Grotesk',sans-serif; }
+        ::-webkit-scrollbar { width:5px; } ::-webkit-scrollbar-thumb { background:#9ED3DC; border-radius:3px; }
+        .hover\:bg-white\/10:hover { background-color: rgba(255,255,255,0.10); }
+        .bg-brand-200\/20 { background-color: rgba(158,211,220,0.20); }
+    </style>
+</head>
+<body class="min-h-screen flex overflow-x-hidden">
 
-{% block title %}Admin Dashboard - Disaster Management System{% endblock %}
-
-{% block content %}
-<div class="container">
-    <div class="row mb-4">
-        <div class="col-md-8">
-            <h2><i class="fas fa-tachometer-alt text-primary me-2"></i>Admin Dashboard</h2>
-            <p class="text-muted">Welcome, {{ current_user.username }}! Manage all disaster response activities from this dashboard.</p>
+    <!-- Sidebar -->
+    <aside class="w-60 shrink-0 bg-ink min-h-screen flex flex-col fixed left-0 top-0 z-40 hidden md:flex">
+        <div class="px-5 py-5 border-b border-white/10 flex items-center gap-3">
+            <div class="w-8 h-8 rounded-lg bg-brand-200 flex items-center justify-center">
+                <span class="msym fill text-brand-900" style="font-size:16px">crisis_alert</span>
+            </div>
+            <span class="font-display font-bold text-white text-base">Guardian</span>
         </div>
+        <nav class="flex-1 px-3 py-4 space-y-0.5 overflow-y-auto">
+            <a href="{{ url_for('dashboard') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-brand-200/20 text-brand-200 font-semibold text-sm">
+                <span class="msym fill" style="font-size:18px">dashboard</span> Dashboard
+            </a>
+            <a href="{{ url_for('disasters') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/60 hover:text-white hover:bg-white/10 font-medium text-sm transition-colors">
+                <span class="msym" style="font-size:18px">crisis_alert</span> Disasters
+            </a>
+            <a href="{{ url_for('hospitals') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/60 hover:text-white hover:bg-white/10 font-medium text-sm transition-colors">
+                <span class="msym" style="font-size:18px">local_hospital</span> Hospitals
+            </a>
+            <a href="{{ url_for('ration_shops') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/60 hover:text-white hover:bg-white/10 font-medium text-sm transition-colors">
+                <span class="msym" style="font-size:18px">storefront</span> Ration Shops
+            </a>
+            <a href="{{ url_for('volunteers') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/60 hover:text-white hover:bg-white/10 font-medium text-sm transition-colors">
+                <span class="msym" style="font-size:18px">group</span> Volunteers
+            </a>
+            <a href="{{ url_for('emergency_contacts') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/60 hover:text-white hover:bg-white/10 font-medium text-sm transition-colors">
+                <span class="msym" style="font-size:18px">contact_phone</span> Emergency
+            </a>
+            <a href="{{ url_for('resource_requests') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/60 hover:text-white hover:bg-white/10 font-medium text-sm transition-colors">
+                <span class="msym" style="font-size:18px">inventory_2</span> Requests
+            </a>
+        </nav>
+        <div class="px-3 py-4 border-t border-white/10 space-y-0.5">
+            <a href="{{ url_for('add_disaster') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-brand-200 text-brand-900 font-semibold text-sm hover:bg-brand-300 transition-colors">
+                <span class="msym fill" style="font-size:18px">add_circle</span> New Incident
+            </a>
+            <a href="{{ url_for('logout') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/50 hover:text-white hover:bg-white/10 font-medium text-sm transition-colors">
+                <span class="msym" style="font-size:18px">logout</span> Logout
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main -->
+    <div class="flex-1 md:ml-60 flex flex-col min-h-screen">
+        <!-- Topbar -->
+        <header class="bg-white border-b border-rule px-6 py-4 flex items-center justify-between sticky top-0 z-30">
+            <div>
+                <h1 class="font-display font-bold text-xl text-ink">Overview</h1>
+                <p class="text-muted text-xs mt-0.5">Admin Command Center</p>
+            </div>
+            <div class="flex items-center gap-3">
+                <a href="{{ url_for('add_disaster') }}" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-ink text-white text-sm font-semibold hover:bg-brand-900 transition-colors">
+                    <span class="msym fill" style="font-size:16px">add</span> Add Disaster
+                </a>
+                <a href="{{ url_for('add_volunteer') }}" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-brand-200 text-brand-900 text-sm font-semibold hover:bg-brand-300 transition-colors">
+                    <span class="msym fill" style="font-size:16px">person_add</span> Add Volunteer
+                </a>
+            </div>
+        </header>
+
+        <main class="flex-1 p-6 space-y-6">
+
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}{% for m in messages %}
+                    <div class="flex items-center gap-3 px-4 py-3 rounded-xl bg-ok/10 border border-ok/20 text-ok text-sm">
+                        <span class="msym fill" style="font-size:18px">check_circle</span> {{ m }}
+                    </div>
+                {% endfor %}{% endif %}
+            {% endwith %}
+
+            <!-- Stat cards -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white rounded-2xl border border-rule p-5">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-muted text-xs font-semibold uppercase tracking-wider">Active Disasters</span>
+                        <div class="w-9 h-9 rounded-xl bg-warn/10 flex items-center justify-center">
+                            <span class="msym fill text-warn" style="font-size:18px">crisis_alert</span>
+                        </div>
+                    </div>
+                    <div class="font-display font-bold text-3xl text-ink">{{ active_disasters }}</div>
+                    <div class="text-muted text-xs mt-1">Ongoing incidents</div>
+                </div>
+                <div class="bg-white rounded-2xl border border-rule p-5">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-muted text-xs font-semibold uppercase tracking-wider">Hospitals</span>
+                        <div class="w-9 h-9 rounded-xl bg-brand-200/30 flex items-center justify-center">
+                            <span class="msym fill text-brand-700" style="font-size:18px">local_hospital</span>
+                        </div>
+                    </div>
+                    <div class="font-display font-bold text-3xl text-ink">{{ hospitals_count }}</div>
+                    <div class="text-muted text-xs mt-1">Registered facilities</div>
+                </div>
+                <div class="bg-white rounded-2xl border border-rule p-5">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-muted text-xs font-semibold uppercase tracking-wider">Volunteers</span>
+                        <div class="w-9 h-9 rounded-xl bg-ok/10 flex items-center justify-center">
+                            <span class="msym fill text-ok" style="font-size:18px">group</span>
+                        </div>
+                    </div>
+                    <div class="font-display font-bold text-3xl text-ink">{{ volunteers_count }}</div>
+                    <div class="text-muted text-xs mt-1">Available personnel</div>
+                </div>
+                <div class="bg-white rounded-2xl border border-rule p-5">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-muted text-xs font-semibold uppercase tracking-wider">Pending Requests</span>
+                        <div class="w-9 h-9 rounded-xl bg-danger/10 flex items-center justify-center">
+                            <span class="msym fill text-danger" style="font-size:18px">inventory_2</span>
+                        </div>
+                    </div>
+                    <div class="font-display font-bold text-3xl text-ink">{{ pending_requests|length }}</div>
+                    <div class="text-muted text-xs mt-1">Awaiting approval</div>
+                </div>
+            </div>
+
+            <!-- Tables row -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+                <!-- Recent disasters -->
+                <div class="lg:col-span-2 bg-white rounded-2xl border border-rule overflow-hidden">
+                    <div class="px-6 py-4 border-b border-rule flex items-center justify-between">
+                        <h2 class="font-display font-semibold text-ink">Recent Incidents</h2>
+                        <a href="{{ url_for('disasters') }}" class="text-brand-500 text-sm font-medium hover:text-brand-700 transition-colors">View all</a>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm">
+                            <thead>
+                                <tr class="bg-bg text-muted text-xs uppercase tracking-wider">
+                                    <th class="px-6 py-3 text-left font-semibold">ID</th>
+                                    <th class="px-6 py-3 text-left font-semibold">Name</th>
+                                    <th class="px-6 py-3 text-left font-semibold">Type</th>
+                                    <th class="px-6 py-3 text-left font-semibold">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-rule">
+                                {% for d in recent_disasters %}
+                                <tr class="hover:bg-bg/60 transition-colors">
+                                    <td class="px-6 py-3.5 text-muted font-mono text-xs">#{{ d.id }}</td>
+                                    <td class="px-6 py-3.5 font-medium text-ink">{{ d.name }}</td>
+                                    <td class="px-6 py-3.5 text-muted capitalize">{{ d.type }}</td>
+                                    <td class="px-6 py-3.5">
+                                        {% if d.status == 'active' %}
+                                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-warn/10 text-warn text-xs font-semibold">
+                                                <span class="w-1.5 h-1.5 rounded-full bg-warn animate-pulse"></span> Active
+                                            </span>
+                                        {% else %}
+                                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-ok/10 text-ok text-xs font-semibold">
+                                                <span class="w-1.5 h-1.5 rounded-full bg-ok"></span> Resolved
+                                            </span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% else %}
+                                <tr><td colspan="4" class="px-6 py-8 text-center text-muted text-sm">No incidents recorded.</td></tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Pending requests -->
+                <div class="bg-white rounded-2xl border border-rule overflow-hidden">
+                    <div class="px-6 py-4 border-b border-rule flex items-center justify-between">
+                        <h2 class="font-display font-semibold text-ink">Pending Requests</h2>
+                        <a href="{{ url_for('resource_requests') }}" class="text-brand-500 text-sm font-medium hover:text-brand-700 transition-colors">View all</a>
+                    </div>
+                    <div class="divide-y divide-rule">
+                        {% for r in pending_requests %}
+                        <div class="px-6 py-4 flex items-start gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-brand-200/20 flex items-center justify-center shrink-0 mt-0.5">
+                                <span class="msym fill text-brand-700" style="font-size:16px">inventory_2</span>
+                            </div>
+                            <div class="min-w-0">
+                                <p class="font-semibold text-ink text-sm truncate">{{ r.resource_type|title }} × {{ r.quantity }}</p>
+                                <p class="text-muted text-xs mt-0.5 truncate">{{ r.location }}</p>
+                            </div>
+                        </div>
+                        {% else %}
+                        <div class="px-6 py-8 text-center text-muted text-sm">No pending requests.</div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick links -->
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                <a href="{{ url_for('hospitals') }}" class="bg-white rounded-2xl border border-rule p-5 flex items-center gap-4 hover:border-brand-200 transition-colors group">
+                    <div class="w-10 h-10 rounded-xl bg-brand-200/20 flex items-center justify-center group-hover:bg-brand-200/40 transition-colors">
+                        <span class="msym fill text-brand-700" style="font-size:20px">local_hospital</span>
+                    </div>
+                    <div>
+                        <p class="font-semibold text-ink text-sm">Hospitals</p>
+                        <p class="text-muted text-xs">{{ hospitals_count }} facilities</p>
+                    </div>
+                </a>
+                <a href="{{ url_for('ration_shops') }}" class="bg-white rounded-2xl border border-rule p-5 flex items-center gap-4 hover:border-brand-200 transition-colors group">
+                    <div class="w-10 h-10 rounded-xl bg-brand-200/20 flex items-center justify-center group-hover:bg-brand-200/40 transition-colors">
+                        <span class="msym fill text-brand-700" style="font-size:20px">storefront</span>
+                    </div>
+                    <div>
+                        <p class="font-semibold text-ink text-sm">Ration Shops</p>
+                        <p class="text-muted text-xs">{{ shops_count }} shops</p>
+                    </div>
+                </a>
+                <a href="{{ url_for('volunteers') }}" class="bg-white rounded-2xl border border-rule p-5 flex items-center gap-4 hover:border-brand-200 transition-colors group">
+                    <div class="w-10 h-10 rounded-xl bg-ok/10 flex items-center justify-center group-hover:bg-ok/20 transition-colors">
+                        <span class="msym fill text-ok" style="font-size:20px">group</span>
+                    </div>
+                    <div>
+                        <p class="font-semibold text-ink text-sm">Volunteers</p>
+                        <p class="text-muted text-xs">{{ volunteers_count }} registered</p>
+                    </div>
+                </a>
+            </div>
+        </main>
     </div>
 
-    <!-- Stats Cards -->
-    <div class="row mb-4">
-        <div class="col-md-3 mb-4">
-            <div class="card border-0 shadow-sm h-100 bg-primary text-white">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-center">
-                        <div>
-                            <h6 class="text-uppercase">Active Disasters</h6>
-                            <h2 class="mb-0">{{ active_disasters|default(0) }}</h2>
-                        </div>
-                        <i class="fas fa-exclamation-triangle fa-3x opacity-50"></i>
-                    </div>
-                </div>
-                <div class="card-footer bg-transparent border-0">
-                    <a href="{{ url_for('disasters') }}" class="text-white text-decoration-none small">View details <i class="fas fa-arrow-right ms-1"></i></a>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-3 mb-4">
-            <div class="card border-0 shadow-sm h-100 bg-success text-white">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-center">
-                        <div>
-                            <h6 class="text-uppercase">Hospitals</h6>
-                            <h2 class="mb-0">{{ hospitals_count|default(0) }}</h2>
-                        </div>
-                        <i class="fas fa-hospital fa-3x opacity-50"></i>
-                    </div>
-                </div>
-                <div class="card-footer bg-transparent border-0">
-                    <a href="{{ url_for('hospitals') }}" class="text-white text-decoration-none small">View details <i class="fas fa-arrow-right ms-1"></i></a>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-3 mb-4">
-            <div class="card border-0 shadow-sm h-100 bg-warning text-white">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-center">
-                        <div>
-                            <h6 class="text-uppercase">Ration Shops</h6>
-                            <h2 class="mb-0">{{ shops_count|default(0) }}</h2>
-                        </div>
-                        <i class="fas fa-store fa-3x opacity-50"></i>
-                    </div>
-                </div>
-                <div class="card-footer bg-transparent border-0">
-                    <a href="{{ url_for('ration_shops') }}" class="text-white text-decoration-none small">View details <i class="fas fa-arrow-right ms-1"></i></a>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-3 mb-4">
-            <div class="card border-0 shadow-sm h-100 bg-info text-white">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-center">
-                        <div>
-                            <h6 class="text-uppercase">Volunteers</h6>
-                            <h2 class="mb-0">{{ volunteers_count|default(0) }}</h2>
-                        </div>
-                        <i class="fas fa-users fa-3x opacity-50"></i>
-                    </div>
-                </div>
-                <div class="card-footer bg-transparent border-0">
-                    <a href="{{ url_for('volunteers') }}" class="text-white text-decoration-none small">View details <i class="fas fa-arrow-right ms-1"></i></a>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="row">
-        <!-- Recent Disasters -->
-        <div class="col-md-6 mb-4">
-            <div class="card border-0 shadow-sm h-100">
-                <div class="card-header bg-white border-0">
-                    <h5 class="card-title mb-0">Recent Disasters</h5>
-                </div>
-                <div class="card-body">
-                    {% if recent_disasters %}
-                        <div class="list-group list-group-flush">
-                            {% for disaster in recent_disasters %}
-                                <div class="list-group-item border-0 px-0">
-                                    <div class="d-flex w-100 justify-content-between">
-                                        <h6 class="mb-1">{{ disaster.name }}</h6>
-                                        <small>
-                                            {% if disaster.status == 'active' %}
-                                                <span class="badge bg-danger">Active</span>
-                                            {% else %}
-                                                <span class="badge bg-success">Resolved</span>
-                                            {% endif %}
-                                        </small>
-                                    </div>
-                                    <p class="mb-1 text-muted small">{{ disaster.location }}</p>
-                                    <small>{{ disaster.date_reported.strftime('%Y-%m-%d') }}</small>
-                                </div>
-                            {% endfor %}
-                        </div>
-                    {% else %}
-                        <p class="text-muted">No recent disasters reported.</p>
-                    {% endif %}
-                </div>
-                <div class="card-footer bg-white">
-                    <a href="{{ url_for('disasters') }}" class="btn btn-sm btn-outline-primary">View All</a>
-                </div>
-            </div>
-        </div>
-
-        <!-- Resource Requests -->
-        <div class="col-md-6 mb-4">
-            <div class="card border-0 shadow-sm h-100">
-                <div class="card-header bg-white border-0">
-                    <h5 class="card-title mb-0">Pending Resource Requests</h5>
-                </div>
-                <div class="card-body">
-                    {% if pending_requests %}
-                        <div class="list-group list-group-flush">
-                            {% for request in pending_requests %}
-                                <div class="list-group-item border-0 px-0">
-                                    <div class="d-flex w-100 justify-content-between">
-                                        <h6 class="mb-1">{{ request.resource_type }}</h6>
-                                        <small>
-                                            <span class="badge bg-warning">Pending</span>
-                                        </small>
-                                    </div>
-                                    <p class="mb-1 text-muted small">{{ request.location }}</p>
-                                    <small>Qty: {{ request.quantity }} | {{ request.date_requested.strftime('%Y-%m-%d') }}</small>
-                                </div>
-                            {% endfor %}
-                        </div>
-                    {% else %}
-                        <p class="text-muted">No pending resource requests.</p>
-                    {% endif %}
-                </div>
-                <div class="card-footer bg-white">
-                    <a href="{{ url_for('resource_requests') }}" class="btn btn-sm btn-outline-primary">View All</a>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Quick Actions -->
-    <div class="row mb-4">
-        <div class="col-12">
-            <div class="card border-0 shadow-sm">
-                <div class="card-header bg-white border-0">
-                    <h5 class="card-title mb-0">Quick Actions</h5>
-                </div>
-                <div class="card-body">
-                    <div class="row g-3">
-                        <div class="col-md-3">
-                            <a href="{{ url_for('add_disaster') }}" class="btn btn-outline-primary d-flex flex-column align-items-center p-3 w-100">
-                                <i class="fas fa-exclamation-triangle fa-2x mb-2"></i>
-                                <span>Report Disaster</span>
-                            </a>
-                        </div>
-                        <div class="col-md-3">
-                            <a href="#" class="btn btn-outline-success d-flex flex-column align-items-center p-3 w-100">
-                                <i class="fas fa-hospital fa-2x mb-2"></i>
-                                <span>Add Hospital</span>
-                            </a>
-                        </div>
-                        <div class="col-md-3">
-                            <a href="#" class="btn btn-outline-warning d-flex flex-column align-items-center p-3 w-100">
-                                <i class="fas fa-store fa-2x mb-2"></i>
-                                <span>Add Ration Shop</span>
-                            </a>
-                        </div>
-                        <div class="col-md-3">
-                            <a href="#" class="btn btn-outline-info d-flex flex-column align-items-center p-3 w-100">
-                                <i class="fas fa-users fa-2x mb-2"></i>
-                                <span>Add Volunteer</span>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-{% endblock %} 
+</body>
+</html>

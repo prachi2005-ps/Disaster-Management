@@ -1,70 +1,141 @@
-{% extends "base.html" %}
-
-{% block title %}Report Disaster - Disaster Management System{% endblock %}
-
-{% block content %}
-<div class="container">
-    <div class="row mb-4">
-        <div class="col-12">
-            <h2><i class="fas fa-exclamation-triangle text-danger me-2"></i>Report New Disaster</h2>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Incident — Guardian</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+    <script>
+        tailwind.config = { theme: { extend: { colors: {
+            brand:{50:'#f0f9fb',100:'#d9eff3',200:'#9ED3DC',300:'#6dbfcc',500:'#2a8fa0',700:'#175460',900:'#0b2830'},
+            ink:'#1A2526',muted:'#5C6E70',soft:'#8FA5A8',rule:'#D8E5E7',bg:'#F4F7F7',
+            warn:'#E07B39',ok:'#3D9B6A',danger:'#C0392B',
+        }, fontFamily:{sans:['Inter','sans-serif'],display:['Space Grotesk','sans-serif']} } } }
+    </script>
+    <style>
+        .msym{font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;font-size:20px;line-height:1;display:inline-block;white-space:nowrap;direction:ltr;-webkit-font-smoothing:antialiased;font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;}
+        .msym.fill{font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;}
+        body{font-family:'Inter',sans-serif;background:#F4F7F7;color:#1A2526;}
+        h1,h2,h3,h4,h5,h6{font-family:'Space Grotesk',sans-serif;}
+        ::-webkit-scrollbar{width:5px;}::-webkit-scrollbar-thumb{background:#9ED3DC;border-radius:3px;}
+        .hover\:bg-white\/10:hover { background-color: rgba(255,255,255,0.10); }
+        .bg-brand-200\/20 { background-color: rgba(158,211,220,0.20); }
+    </style>
+</head>
+<body class="min-h-screen flex overflow-x-hidden">
+    <aside class="w-60 shrink-0 bg-ink min-h-screen flex flex-col fixed left-0 top-0 z-40 hidden md:flex">
+        <div class="px-5 py-5 border-b border-white/10 flex items-center gap-3">
+            <div class="w-8 h-8 rounded-lg bg-brand-200 flex items-center justify-center"><span class="msym fill text-brand-900" style="font-size:16px">crisis_alert</span></div>
+            <span class="font-display font-bold text-white text-base">Guardian</span>
         </div>
-    </div>
+        <nav class="flex-1 px-3 py-4 space-y-0.5 overflow-y-auto">
+            <a href="{{ url_for('dashboard') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/60 hover:text-white hover:bg-white/10 font-medium text-sm transition-colors"><span class="msym" style="font-size:18px">dashboard</span> Dashboard</a>
+            <a href="{{ url_for('disasters') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-brand-200/20 text-brand-200 font-semibold text-sm"><span class="msym fill" style="font-size:18px">crisis_alert</span> Disasters</a>
+            <a href="{{ url_for('hospitals') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/60 hover:text-white hover:bg-white/10 font-medium text-sm transition-colors"><span class="msym" style="font-size:18px">local_hospital</span> Hospitals</a>
+            <a href="{{ url_for('ration_shops') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/60 hover:text-white hover:bg-white/10 font-medium text-sm transition-colors"><span class="msym" style="font-size:18px">storefront</span> Ration Shops</a>
+            <a href="{{ url_for('volunteers') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/60 hover:text-white hover:bg-white/10 font-medium text-sm transition-colors"><span class="msym" style="font-size:18px">group</span> Volunteers</a>
+            <a href="{{ url_for('emergency_contacts') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/60 hover:text-white hover:bg-white/10 font-medium text-sm transition-colors"><span class="msym" style="font-size:18px">contact_phone</span> Emergency</a>
+            <a href="{{ url_for('resource_requests') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/60 hover:text-white hover:bg-white/10 font-medium text-sm transition-colors"><span class="msym" style="font-size:18px">inventory_2</span> Requests</a>
+        </nav>
+        <div class="px-3 py-4 border-t border-white/10 space-y-0.5">
+            <a href="{{ url_for('logout') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/50 hover:text-white hover:bg-white/10 font-medium text-sm transition-colors"><span class="msym" style="font-size:18px">logout</span> Logout</a>
+        </div>
+    </aside>
 
-    <div class="row">
-        <div class="col-lg-8 mx-auto">
-            <div class="card shadow-sm">
-                <div class="card-body">
-                    <form method="POST">
-                        <div class="mb-3">
-                            <label for="name" class="form-label">Disaster Name/Title</label>
-                            <input type="text" class="form-control" id="name" name="name" required>
+    <div class="flex-1 md:ml-60 flex flex-col min-h-screen">
+        <header class="bg-white border-b border-rule px-6 py-4 flex items-center gap-3 sticky top-0 z-30">
+            <a href="{{ url_for('disasters') }}" class="p-1.5 rounded-lg text-muted hover:bg-bg transition-colors">
+                <span class="msym" style="font-size:20px">arrow_back</span>
+            </a>
+            <div>
+                <h1 class="font-display font-bold text-xl text-ink">Report New Incident</h1>
+                <p class="text-muted text-xs mt-0.5">Log a new disaster event</p>
+            </div>
+        </header>
+
+        <main class="flex-1 p-6">
+            <div class="max-w-2xl mx-auto">
+                {% with messages = get_flashed_messages() %}{% if messages %}{% for m in messages %}
+                    <div class="flex items-center gap-3 px-4 py-3 rounded-xl bg-danger/10 border border-danger/20 text-danger text-sm mb-6"><span class="msym fill" style="font-size:18px">error</span> {{ m }}</div>
+                {% endfor %}{% endif %}{% endwith %}
+
+                <div class="bg-white rounded-2xl border border-rule p-8">
+                    <form method="POST" action="{{ url_for('add_disaster') }}" class="space-y-6">
+
+                        <div>
+                            <label class="block text-sm font-semibold text-ink mb-2" for="name">Incident Title</label>
+                            <input type="text" id="name" name="name" required maxlength="100"
+                                placeholder="e.g. Riverside Flood — Sector 4"
+                                class="w-full px-4 py-3 rounded-xl border border-rule bg-bg text-ink text-sm focus:outline-none focus:border-brand-300 focus:ring-2 focus:ring-brand-200/40 transition-all">
                         </div>
-                        
-                        <div class="mb-3">
-                            <label for="type" class="form-label">Disaster Type</label>
-                            <select class="form-select" id="type" name="type" required>
-                                <option value="" selected disabled>Select type...</option>
-                                <option value="flood">Flood</option>
-                                <option value="earthquake">Earthquake</option>
-                                <option value="fire">Fire</option>
-                                <option value="hurricane">Hurricane/Cyclone</option>
-                                <option value="landslide">Landslide</option>
-                                <option value="drought">Drought</option>
-                                <option value="tsunami">Tsunami</option>
-                                <option value="other">Other</option>
-                            </select>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-sm font-semibold text-ink mb-2" for="type">Disaster Type</label>
+                                <select id="type" name="type" required
+                                    class="w-full px-4 py-3 rounded-xl border border-rule bg-bg text-ink text-sm focus:outline-none focus:border-brand-300 focus:ring-2 focus:ring-brand-200/40 transition-all">
+                                    <option disabled selected value="">Select type…</option>
+                                    <option value="flood">Flood / Inundation</option>
+                                    <option value="earthquake">Seismic Event</option>
+                                    <option value="fire">Wildfire / Fire</option>
+                                    <option value="storm">Cyclone / Storm</option>
+                                    <option value="biological">Biological Hazard</option>
+                                    <option value="landslide">Landslide</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-ink mb-2" for="location">Location</label>
+                                <input type="text" id="location" name="location" required
+                                    placeholder="e.g. Sector 4, Northern District"
+                                    class="w-full px-4 py-3 rounded-xl border border-rule bg-bg text-ink text-sm focus:outline-none focus:border-brand-300 focus:ring-2 focus:ring-brand-200/40 transition-all">
+                            </div>
                         </div>
-                        
-                        <div class="mb-3">
-                            <label for="location" class="form-label">Location</label>
-                            <input type="text" class="form-control" id="location" name="location" required>
-                            <div class="form-text">Provide specific location details (city, area, landmarks)</div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-sm font-semibold text-ink mb-2" for="severity">Severity Level</label>
+                                <select id="severity" name="severity" required
+                                    class="w-full px-4 py-3 rounded-xl border border-rule bg-bg text-ink text-sm focus:outline-none focus:border-brand-300 focus:ring-2 focus:ring-brand-200/40 transition-all">
+                                    <option value="low">Low — Monitoring</option>
+                                    <option value="medium">Medium — Local Response</option>
+                                    <option value="high">High — Regional Assistance</option>
+                                    <option value="critical">Critical — National Emergency</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-ink mb-2">Status</label>
+                                <div class="flex gap-3">
+                                    <label class="flex-1 cursor-pointer">
+                                        <input type="radio" name="status" value="active" checked class="sr-only peer">
+                                        <div class="w-full py-3 px-4 rounded-xl border-2 border-rule text-center text-sm font-semibold text-muted peer-checked:border-warn peer-checked:text-warn peer-checked:bg-warn/5 transition-all">Active</div>
+                                    </label>
+                                    <label class="flex-1 cursor-pointer">
+                                        <input type="radio" name="status" value="resolved" class="sr-only peer">
+                                        <div class="w-full py-3 px-4 rounded-xl border-2 border-rule text-center text-sm font-semibold text-muted peer-checked:border-ok peer-checked:text-ok peer-checked:bg-ok/5 transition-all">Resolved</div>
+                                    </label>
+                                </div>
+                            </div>
                         </div>
-                        
-                        <div class="mb-3">
-                            <label for="severity" class="form-label">Severity</label>
-                            <select class="form-select" id="severity" name="severity" required>
-                                <option value="" selected disabled>Select severity...</option>
-                                <option value="low">Low</option>
-                                <option value="medium">Medium</option>
-                                <option value="high">High</option>
-                            </select>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-ink mb-2" for="description">Description <span class="text-muted font-normal">(optional)</span></label>
+                            <textarea id="description" name="description" rows="4"
+                                placeholder="Initial observations, estimated impact, immediate needs…"
+                                class="w-full px-4 py-3 rounded-xl border border-rule bg-bg text-ink text-sm focus:outline-none focus:border-brand-300 focus:ring-2 focus:ring-brand-200/40 transition-all resize-none"></textarea>
                         </div>
-                        
-                        <div class="mb-3">
-                            <label for="description" class="form-label">Description</label>
-                            <textarea class="form-control" id="description" name="description" rows="5" required></textarea>
-                            <div class="form-text">Provide details about the disaster, casualties, damages, etc.</div>
-                        </div>
-                        
-                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
-                            <a href="{{ url_for('disasters') }}" class="btn btn-outline-secondary me-md-2">Cancel</a>
-                            <button type="submit" class="btn btn-primary">Submit Report</button>
+
+                        <div class="flex items-center justify-end gap-3 pt-2">
+                            <a href="{{ url_for('disasters') }}" class="px-5 py-2.5 rounded-xl border border-rule text-ink text-sm font-semibold hover:bg-bg transition-colors">Cancel</a>
+                            <button type="submit" class="px-6 py-2.5 rounded-xl bg-ink text-white text-sm font-semibold hover:bg-brand-900 transition-colors flex items-center gap-2">
+                                <span class="msym fill" style="font-size:16px">save</span> Save Incident
+                            </button>
                         </div>
                     </form>
                 </div>
             </div>
-        </div>
+        </main>
     </div>
-</div>
-{% endblock %} 
+</body>
+</html>

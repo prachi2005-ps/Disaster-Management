@@ -1,70 +1,148 @@
-{% extends "base.html" %}
-
-{% block title %}Submit Resource Request - Disaster Management System{% endblock %}
-
-{% block content %}
-<div class="container">
-    <div class="row mb-4">
-        <div class="col-12">
-            <h2><i class="fas fa-hands-helping text-primary me-2"></i>Submit Resource Request</h2>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Resource Request — Guardian</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+    <script>
+        tailwind.config = { theme: { extend: { colors: {
+            brand:{50:'#f0f9fb',100:'#d9eff3',200:'#9ED3DC',300:'#6dbfcc',500:'#2a8fa0',700:'#175460',900:'#0b2830'},
+            ink:'#1A2526',muted:'#5C6E70',soft:'#8FA5A8',rule:'#D8E5E7',bg:'#F4F7F7',
+            warn:'#E07B39',ok:'#3D9B6A',danger:'#C0392B',
+        }, fontFamily:{sans:['Inter','sans-serif'],display:['Space Grotesk','sans-serif']} } } }
+    </script>
+    <style>
+        .msym{font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;font-size:20px;line-height:1;display:inline-block;white-space:nowrap;direction:ltr;-webkit-font-smoothing:antialiased;font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;}
+        .msym.fill{font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;}
+        body{font-family:'Inter',sans-serif;background:#F4F7F7;color:#1A2526;}
+        h1,h2,h3,h4,h5,h6{font-family:'Space Grotesk',sans-serif;}
+        ::-webkit-scrollbar{width:5px;}::-webkit-scrollbar-thumb{background:#9ED3DC;border-radius:3px;}
+        .hover\:bg-white\/10:hover { background-color: rgba(255,255,255,0.10); }
+        .bg-brand-200\/20 { background-color: rgba(158,211,220,0.20); }
+    </style>
+</head>
+<body class="min-h-screen flex overflow-x-hidden">
+    <aside class="w-60 shrink-0 bg-ink min-h-screen flex flex-col fixed left-0 top-0 z-40 hidden md:flex">
+        <div class="px-5 py-5 border-b border-white/10 flex items-center gap-3">
+            <div class="w-8 h-8 rounded-lg bg-brand-200 flex items-center justify-center"><span class="msym fill text-brand-900" style="font-size:16px">crisis_alert</span></div>
+            <span class="font-display font-bold text-white text-base">Guardian</span>
         </div>
-    </div>
+        <nav class="flex-1 px-3 py-4 space-y-0.5 overflow-y-auto">
+            <a href="{{ url_for('dashboard') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/60 hover:text-white hover:bg-white/10 font-medium text-sm transition-colors"><span class="msym" style="font-size:18px">dashboard</span> Dashboard</a>
+            <a href="{{ url_for('disasters') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/60 hover:text-white hover:bg-white/10 font-medium text-sm transition-colors"><span class="msym" style="font-size:18px">crisis_alert</span> Disasters</a>
+            <a href="{{ url_for('hospitals') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/60 hover:text-white hover:bg-white/10 font-medium text-sm transition-colors"><span class="msym" style="font-size:18px">local_hospital</span> Hospitals</a>
+            <a href="{{ url_for('ration_shops') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/60 hover:text-white hover:bg-white/10 font-medium text-sm transition-colors"><span class="msym" style="font-size:18px">storefront</span> Ration Shops</a>
+            <a href="{{ url_for('volunteers') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/60 hover:text-white hover:bg-white/10 font-medium text-sm transition-colors"><span class="msym" style="font-size:18px">group</span> Volunteers</a>
+            <a href="{{ url_for('emergency_contacts') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/60 hover:text-white hover:bg-white/10 font-medium text-sm transition-colors"><span class="msym" style="font-size:18px">contact_phone</span> Emergency</a>
+            <a href="{{ url_for('resource_requests') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-brand-200/20 text-brand-200 font-semibold text-sm"><span class="msym fill" style="font-size:18px">inventory_2</span> Requests</a>
+        </nav>
+        <div class="px-3 py-4 border-t border-white/10 space-y-0.5">
+            <a href="{{ url_for('logout') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/50 hover:text-white hover:bg-white/10 font-medium text-sm transition-colors"><span class="msym" style="font-size:18px">logout</span> Logout</a>
+        </div>
+    </aside>
 
-    <div class="row">
-        <div class="col-lg-8 mx-auto">
-            <div class="card shadow-sm">
-                <div class="card-body">
-                    <form method="POST">
-                        <div class="mb-3">
-                            <label for="resource_type" class="form-label">Resource Type</label>
-                            <select class="form-select" id="resource_type" name="resource_type" required>
-                                <option value="" selected disabled>Select resource type...</option>
-                                <option value="medical">Medical Supplies</option>
-                                <option value="food">Food & Water</option>
-                                <option value="shelter">Shelter</option>
-                                <option value="clothing">Clothing</option>
-                                <option value="equipment">Equipment</option>
-                                <option value="transportation">Transportation</option>
-                                <option value="other">Other</option>
-                            </select>
+    <div class="flex-1 md:ml-60 flex flex-col min-h-screen">
+        <header class="bg-white border-b border-rule px-6 py-4 flex items-center gap-3 sticky top-0 z-30">
+            <a href="{{ url_for('resource_requests') }}" class="p-1.5 rounded-lg text-muted hover:bg-bg transition-colors">
+                <span class="msym" style="font-size:20px">arrow_back</span>
+            </a>
+            <div>
+                <h1 class="font-display font-bold text-xl text-ink">New Resource Request</h1>
+                <p class="text-muted text-xs mt-0.5">Submit a supply request to the command center</p>
+            </div>
+        </header>
+
+        <main class="flex-1 p-6">
+            <div class="max-w-2xl mx-auto space-y-5">
+                {% with messages = get_flashed_messages() %}{% if messages %}{% for m in messages %}
+                    <div class="flex items-center gap-3 px-4 py-3 rounded-xl bg-danger/10 border border-danger/20 text-danger text-sm"><span class="msym fill" style="font-size:18px">error</span> {{ m }}</div>
+                {% endfor %}{% endif %}{% endwith %}
+
+                <div class="bg-white rounded-2xl border border-rule p-8">
+                    <form method="POST" action="{{ url_for('add_resource_request') }}" class="space-y-6">
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-sm font-semibold text-ink mb-2" for="resource_type">Resource Type</label>
+                                <select id="resource_type" name="resource_type" required
+                                    class="w-full px-4 py-3 rounded-xl border border-rule bg-bg text-ink text-sm focus:outline-none focus:border-brand-300 focus:ring-2 focus:ring-brand-200/40 transition-all">
+                                    <option disabled selected value="">Select category…</option>
+                                    <option value="food">Food & Rations</option>
+                                    <option value="medical">Medical Supplies</option>
+                                    <option value="shelter">Shelter & Bedding</option>
+                                    <option value="water">Clean Water</option>
+                                    <option value="equipment">Search & Rescue Equipment</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-ink mb-2" for="quantity">Quantity</label>
+                                <input type="number" id="quantity" name="quantity" min="1" required placeholder="e.g. 500"
+                                    class="w-full px-4 py-3 rounded-xl border border-rule bg-bg text-ink text-sm focus:outline-none focus:border-brand-300 focus:ring-2 focus:ring-brand-200/40 transition-all">
+                            </div>
                         </div>
-                        
-                        <div class="mb-3">
-                            <label for="quantity" class="form-label">Quantity Needed</label>
-                            <input type="number" class="form-control" id="quantity" name="quantity" min="1" required>
-                            <div class="form-text">Specify the number of units, packages, or people to be served</div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-ink mb-2">Urgency</label>
+                            <div class="flex gap-3">
+                                <label class="flex-1 cursor-pointer">
+                                    <input type="radio" name="urgency" value="routine" class="sr-only peer">
+                                    <div class="w-full py-3 px-4 rounded-xl border-2 border-rule text-center text-sm font-semibold text-muted peer-checked:border-brand-300 peer-checked:text-brand-700 peer-checked:bg-brand-200/10 transition-all">Routine</div>
+                                </label>
+                                <label class="flex-1 cursor-pointer">
+                                    <input type="radio" name="urgency" value="high" checked class="sr-only peer">
+                                    <div class="w-full py-3 px-4 rounded-xl border-2 border-rule text-center text-sm font-semibold text-muted peer-checked:border-danger peer-checked:text-danger peer-checked:bg-danger/5 transition-all">Critical / Immediate</div>
+                                </label>
+                            </div>
                         </div>
-                        
-                        <div class="mb-3">
-                            <label for="location" class="form-label">Delivery Location</label>
-                            <input type="text" class="form-control" id="location" name="location" required>
-                            <div class="form-text">Provide specific location details (address, area, landmarks)</div>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-ink mb-2" for="location">Target Location</label>
+                            <input type="text" id="location" name="location" required placeholder="Hospital name, area code, or coordinates"
+                                class="w-full px-4 py-3 rounded-xl border border-rule bg-bg text-ink text-sm focus:outline-none focus:border-brand-300 focus:ring-2 focus:ring-brand-200/40 transition-all">
                         </div>
-                        
-                        <div class="mb-3">
-                            <label for="requestor_name" class="form-label">Requestor Name</label>
-                            <input type="text" class="form-control" id="requestor_name" name="requestor_name" required>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-sm font-semibold text-ink mb-2" for="requestor_name">Requestor Name</label>
+                                <input type="text" id="requestor_name" name="requestor_name" required placeholder="Full name"
+                                    class="w-full px-4 py-3 rounded-xl border border-rule bg-bg text-ink text-sm focus:outline-none focus:border-brand-300 focus:ring-2 focus:ring-brand-200/40 transition-all">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-ink mb-2" for="contact">Contact</label>
+                                <input type="text" id="contact" name="contact" required placeholder="Phone or radio ID"
+                                    class="w-full px-4 py-3 rounded-xl border border-rule bg-bg text-ink text-sm focus:outline-none focus:border-brand-300 focus:ring-2 focus:ring-brand-200/40 transition-all">
+                            </div>
                         </div>
-                        
-                        <div class="mb-3">
-                            <label for="contact" class="form-label">Contact Number</label>
-                            <input type="text" class="form-control" id="contact" name="contact" required>
+
+                        <div>
+                            <label class="block text-sm font-semibold text-ink mb-2" for="description">Description <span class="text-muted font-normal">(optional)</span></label>
+                            <textarea id="description" name="description" rows="4"
+                                placeholder="Specific requirements, recipients, constraints…"
+                                class="w-full px-4 py-3 rounded-xl border border-rule bg-bg text-ink text-sm focus:outline-none focus:border-brand-300 focus:ring-2 focus:ring-brand-200/40 transition-all resize-none"></textarea>
                         </div>
-                        
-                        <div class="mb-3">
-                            <label for="description" class="form-label">Description</label>
-                            <textarea class="form-control" id="description" name="description" rows="5" required></textarea>
-                            <div class="form-text">Provide details about the resources needed, urgency, and any special requirements</div>
-                        </div>
-                        
-                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
-                            <a href="{{ url_for('resource_requests') }}" class="btn btn-outline-secondary me-md-2">Cancel</a>
-                            <button type="submit" class="btn btn-primary">Submit Request</button>
+
+                        <div class="flex items-center justify-end gap-3 pt-2">
+                            <a href="{{ url_for('resource_requests') }}" class="px-5 py-2.5 rounded-xl border border-rule text-ink text-sm font-semibold hover:bg-bg transition-colors">Cancel</a>
+                            <button type="submit" class="px-6 py-2.5 rounded-xl bg-ink text-white text-sm font-semibold hover:bg-brand-900 transition-colors flex items-center gap-2">
+                                <span class="msym fill" style="font-size:16px">send</span> Submit Request
+                            </button>
                         </div>
                     </form>
                 </div>
+
+                <!-- SOP note -->
+                <div class="flex items-start gap-3 px-5 py-4 rounded-2xl bg-brand-200/20 border border-brand-200/30">
+                    <span class="msym fill text-brand-500 shrink-0 mt-0.5" style="font-size:20px">info</span>
+                    <div>
+                        <p class="font-semibold text-ink text-sm">Standard Operating Procedure</p>
+                        <p class="text-muted text-xs mt-1 leading-relaxed">Critical requests are routed immediately to the active shift supervisor. Expect deployment confirmation within 15 minutes. For life-safety emergencies, use the direct emergency radio channel.</p>
+                    </div>
+                </div>
             </div>
-        </div>
+        </main>
     </div>
-</div>
-{% endblock %} 
+</body>
+</html>

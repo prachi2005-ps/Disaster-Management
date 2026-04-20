@@ -1,102 +1,125 @@
-{% extends "base.html" %}
-
-{% block title %}Emergency Contacts - Disaster Management System{% endblock %}
-
-{% block content %}
-<div class="container">
-    <div class="row mb-4">
-        <div class="col-md-8">
-            <h2><i class="fas fa-phone-alt text-danger me-2"></i>Emergency Contacts</h2>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency Contacts — Guardian</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+    <script>
+        tailwind.config = { theme: { extend: { colors: {
+            brand:{50:'#f0f9fb',100:'#d9eff3',200:'#9ED3DC',300:'#6dbfcc',500:'#2a8fa0',700:'#175460',900:'#0b2830'},
+            ink:'#1A2526',muted:'#5C6E70',soft:'#8FA5A8',rule:'#D8E5E7',bg:'#F4F7F7',
+            warn:'#E07B39',ok:'#3D9B6A',danger:'#C0392B',
+        }, fontFamily:{sans:['Inter','sans-serif'],display:['Space Grotesk','sans-serif']} } } }
+    </script>
+    <style>
+        .msym{font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;font-size:20px;line-height:1;display:inline-block;white-space:nowrap;direction:ltr;-webkit-font-smoothing:antialiased;font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;}
+        .msym.fill{font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;}
+        body{font-family:'Inter',sans-serif;background:#F4F7F7;color:#1A2526;}
+        h1,h2,h3,h4,h5,h6{font-family:'Space Grotesk',sans-serif;}
+        ::-webkit-scrollbar{width:5px;}::-webkit-scrollbar-thumb{background:#9ED3DC;border-radius:3px;}
+        .hover\:bg-white\/10:hover { background-color: rgba(255,255,255,0.10); }
+        .bg-brand-200\/20 { background-color: rgba(158,211,220,0.20); }
+    </style>
+</head>
+<body class="min-h-screen flex overflow-x-hidden">
+    <aside class="w-60 shrink-0 bg-ink min-h-screen flex flex-col fixed left-0 top-0 z-40 hidden md:flex">
+        <div class="px-5 py-5 border-b border-white/10 flex items-center gap-3">
+            <div class="w-8 h-8 rounded-lg bg-brand-200 flex items-center justify-center"><span class="msym fill text-brand-900" style="font-size:16px">crisis_alert</span></div>
+            <span class="font-display font-bold text-white text-base">Guardian</span>
         </div>
-        {% if current_user.role == 'admin' %}
-        <div class="col-md-4 text-end">
-            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addContactModal">
-                <i class="fas fa-plus me-1"></i> Add Contact
-            </button>
+        <nav class="flex-1 px-3 py-4 space-y-0.5 overflow-y-auto">
+            <a href="{{ url_for('dashboard') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/60 hover:text-white hover:bg-white/10 font-medium text-sm transition-colors"><span class="msym" style="font-size:18px">dashboard</span> Dashboard</a>
+            <a href="{{ url_for('disasters') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/60 hover:text-white hover:bg-white/10 font-medium text-sm transition-colors"><span class="msym" style="font-size:18px">crisis_alert</span> Disasters</a>
+            <a href="{{ url_for('hospitals') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/60 hover:text-white hover:bg-white/10 font-medium text-sm transition-colors"><span class="msym" style="font-size:18px">local_hospital</span> Hospitals</a>
+            <a href="{{ url_for('ration_shops') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/60 hover:text-white hover:bg-white/10 font-medium text-sm transition-colors"><span class="msym" style="font-size:18px">storefront</span> Ration Shops</a>
+            <a href="{{ url_for('volunteers') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/60 hover:text-white hover:bg-white/10 font-medium text-sm transition-colors"><span class="msym" style="font-size:18px">group</span> Volunteers</a>
+            <a href="{{ url_for('emergency_contacts') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-brand-200/20 text-brand-200 font-semibold text-sm"><span class="msym fill" style="font-size:18px">contact_phone</span> Emergency</a>
+            <a href="{{ url_for('resource_requests') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/60 hover:text-white hover:bg-white/10 font-medium text-sm transition-colors"><span class="msym" style="font-size:18px">inventory_2</span> Requests</a>
+        </nav>
+        <div class="px-3 py-4 border-t border-white/10 space-y-0.5">
+            <a href="{{ url_for('logout') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/50 hover:text-white hover:bg-white/10 font-medium text-sm transition-colors"><span class="msym" style="font-size:18px">logout</span> Logout</a>
         </div>
-        {% endif %}
-    </div>
+    </aside>
 
-    <div class="row">
-        <div class="col-12">
-            <div class="card shadow-sm">
-                <div class="card-body">
-                    {% if contacts %}
-                        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
-                            {% for contact in contacts %}
-                                <div class="col">
-                                    <div class="card h-100 border-0 shadow-sm">
-                                        <div class="card-body">
-                                            <h5 class="card-title">{{ contact.name }}</h5>
-                                            <h6 class="card-subtitle mb-2 text-muted">{{ contact.department }}</h6>
-                                            <p class="card-text">
-                                                <i class="fas fa-map-marker-alt me-2 text-secondary"></i>{{ contact.location }}
-                                            </p>
-                                            <p class="card-text">
-                                                <i class="fas fa-phone me-2 text-secondary"></i>{{ contact.contact }}
-                                            </p>
-                                            <a href="tel:{{ contact.contact }}" class="btn btn-outline-primary">
-                                                <i class="fas fa-phone-alt me-1"></i> Call Now
-                                            </a>
-                                        </div>
-                                    </div>
-                                </div>
-                            {% endfor %}
-                        </div>
-                    {% else %}
-                        <div class="alert alert-info">
-                            <i class="fas fa-info-circle me-2"></i> No emergency contacts available.
-                        </div>
-                    {% endif %}
-                </div>
+    <div class="flex-1 md:ml-60 flex flex-col min-h-screen">
+        <header class="bg-white border-b border-rule px-6 py-4 flex items-center justify-between sticky top-0 z-30">
+            <div>
+                <h1 class="font-display font-bold text-xl text-ink">Emergency Contacts</h1>
+                <p class="text-muted text-xs mt-0.5">Critical response lines</p>
             </div>
-        </div>
-    </div>
-</div>
-
-<!-- Add Contact Modal (for admin only) -->
-{% if current_user.role == 'admin' %}
-<div class="modal fade" id="addContactModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title">Add Emergency Contact</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            <div class="relative hidden md:block">
+                <span class="msym absolute left-3 top-1/2 -translate-y-1/2 text-muted" style="font-size:16px">search</span>
+                <input id="search" type="text" placeholder="Filter contacts…" class="pl-9 pr-4 py-2 rounded-lg border border-rule bg-bg text-sm text-ink focus:outline-none focus:border-brand-300 w-52 transition-all">
             </div>
-            <form method="POST" action="#">
-                <div class="modal-body">
-                    <div class="mb-3">
-                        <label for="name" class="form-label">Name/Department</label>
-                        <input type="text" class="form-control" id="name" name="name" required>
+        </header>
+
+        <main class="flex-1 p-6">
+            {% with messages = get_flashed_messages() %}{% if messages %}{% for m in messages %}
+                <div class="flex items-center gap-3 px-4 py-3 rounded-xl bg-ok/10 border border-ok/20 text-ok text-sm mb-4"><span class="msym fill" style="font-size:18px">check_circle</span> {{ m }}</div>
+            {% endfor %}{% endif %}{% endwith %}
+
+            {% if contacts %}
+            <div id="grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+                {% for c in contacts %}
+                {% set d = c.department|lower %}
+                {% if 'fire' in d %}
+                    {% set icon='local_fire_department' %} {% set accent='danger' %} {% set accent_cls='bg-danger/10 text-danger' %} {% set btn_cls='bg-danger text-white hover:bg-red-700' %}
+                {% elif 'police' in d %}
+                    {% set icon='local_police' %} {% set accent='ink' %} {% set accent_cls='bg-ink/10 text-ink' %} {% set btn_cls='bg-ink text-white hover:bg-brand-900' %}
+                {% elif 'ambulance' in d or 'medical' in d %}
+                    {% set icon='emergency' %} {% set accent='brand-500' %} {% set accent_cls='bg-brand-200/30 text-brand-700' %} {% set btn_cls='bg-brand-500 text-white hover:bg-brand-700' %}
+                {% elif 'rescue' in d or 'ndrf' in d or 'disaster' in d %}
+                    {% set icon='support' %} {% set accent='ok' %} {% set accent_cls='bg-ok/10 text-ok' %} {% set btn_cls='bg-ok text-white hover:bg-green-700' %}
+                {% else %}
+                    {% set icon='contact_phone' %} {% set accent='warn' %} {% set accent_cls='bg-warn/10 text-warn' %} {% set btn_cls='bg-warn text-white hover:bg-orange-600' %}
+                {% endif %}
+                {% set tel = c.contact|replace(' ','')|replace('/','') %}
+                <div class="contact-card bg-white rounded-2xl border border-rule p-5 flex flex-col hover:border-brand-200 transition-colors"
+                     data-search="{{ (c.name~' '~c.department~' '~c.contact~' '~c.location)|lower }}">
+                    <div class="flex items-start gap-4 mb-4">
+                        <div class="w-12 h-12 rounded-2xl {{ accent_cls }} flex items-center justify-center shrink-0">
+                            <span class="msym fill" style="font-size:24px">{{ icon }}</span>
+                        </div>
+                        <div class="min-w-0">
+                            <h3 class="font-display font-semibold text-ink">{{ c.name }}</h3>
+                            <p class="text-muted text-xs mt-0.5">{{ c.department }}</p>
+                        </div>
                     </div>
-                    <div class="mb-3">
-                        <label for="department" class="form-label">Department Type</label>
-                        <select class="form-select" id="department" name="department" required>
-                            <option value="" selected disabled>Select department...</option>
-                            <option value="Fire">Fire Department</option>
-                            <option value="Police">Police</option>
-                            <option value="Ambulance">Ambulance</option>
-                            <option value="Hospital">Hospital</option>
-                            <option value="Rescue">Rescue Team</option>
-                            <option value="Other">Other</option>
-                        </select>
+                    <div class="space-y-2 text-sm flex-1 mb-4">
+                        <div class="flex items-center gap-2 text-ink font-semibold text-base">
+                            <span class="msym text-muted" style="font-size:16px">call</span>
+                            {{ c.contact }}
+                        </div>
+                        <div class="flex items-center gap-2 text-muted">
+                            <span class="msym" style="font-size:16px">location_on</span>
+                            {{ c.location }}
+                        </div>
                     </div>
-                    <div class="mb-3">
-                        <label for="contact" class="form-label">Contact Number</label>
-                        <input type="text" class="form-control" id="contact" name="contact" required>
-                    </div>
-                    <div class="mb-3">
-                        <label for="location" class="form-label">Location</label>
-                        <input type="text" class="form-control" id="location" name="location" required>
-                    </div>
+                    <a href="tel:{{ tel }}" class="w-full py-2.5 rounded-xl {{ btn_cls }} text-sm font-semibold text-center flex items-center justify-center gap-2 transition-colors">
+                        <span class="msym fill" style="font-size:16px">call</span> Call Now
+                    </a>
                 </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                    <button type="submit" class="btn btn-primary">Save Contact</button>
-                </div>
-            </form>
-        </div>
+                {% else %}
+                <div class="col-span-full py-16 text-center text-muted">No emergency contacts in the directory.</div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="bg-white rounded-2xl border border-rule py-16 text-center text-muted">No emergency contacts in the directory.</div>
+            {% endif %}
+        </main>
     </div>
-</div>
-{% endif %}
-{% endblock %} 
+
+    <script>
+    (function(){
+        var cards=document.querySelectorAll('.contact-card'),search=document.getElementById('search');
+        function apply(){
+            var q=(search&&search.value||'').toLowerCase();
+            cards.forEach(function(c){c.style.display=(!q||c.dataset.search.includes(q))?'':'none';});
+        }
+        if(search)search.addEventListener('input',apply);
+    })();
+    </script>
+</body>
+</html>

@@ -1,36 +1,158 @@
-{% extends "base.html" %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard — Guardian</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: { 50:'#f0f9fb', 100:'#d9eff3', 200:'#9ED3DC', 300:'#6dbfcc', 500:'#2a8fa0', 700:'#175460', 900:'#0b2830' },
+                        ink:'#1A2526', muted:'#5C6E70', soft:'#8FA5A8', rule:'#D8E5E7', bg:'#F4F7F7',
+                        warn:'#E07B39', ok:'#3D9B6A', danger:'#C0392B',
+                    },
+                    fontFamily: { sans:['Inter','sans-serif'], display:['Space Grotesk','sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        .msym { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; font-size:20px; line-height:1; display:inline-block; white-space:nowrap; direction:ltr; -webkit-font-smoothing:antialiased; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24; }
+        .msym.fill { font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24; }
+        body { font-family:'Inter',sans-serif; background:#F4F7F7; color:#1A2526; }
+        h1,h2,h3,h4,h5,h6 { font-family:'Space Grotesk',sans-serif; }
+        ::-webkit-scrollbar { width:5px; } ::-webkit-scrollbar-thumb { background:#9ED3DC; border-radius:3px; }
+        .hover\:bg-white\/10:hover { background-color: rgba(255,255,255,0.10); }
+        .bg-brand-200\/20 { background-color: rgba(158,211,220,0.20); }
+    </style>
+</head>
+<body class="min-h-screen flex overflow-x-hidden">
 
-{% block content %}
-<div class="container mt-5">
-    <h2>User Dashboard</h2>
-    <div class="row mt-4">
-        <div class="col-md-4">
-            <div class="card">
-                <div class="card-body">
-                    <h5 class="card-title">Hospitals</h5>
-                    <p class="card-text">View hospital information and resources</p>
-                    <a href="{{ url_for('hospitals') }}" class="btn btn-primary">View Hospitals</a>
-                </div>
+    <!-- Sidebar -->
+    <aside class="w-60 shrink-0 bg-ink min-h-screen flex flex-col fixed left-0 top-0 z-40 hidden md:flex">
+        <div class="px-5 py-5 border-b border-white/10 flex items-center gap-3">
+            <div class="w-8 h-8 rounded-lg bg-brand-200 flex items-center justify-center">
+                <span class="msym fill text-brand-900" style="font-size:16px">crisis_alert</span>
             </div>
+            <span class="font-display font-bold text-white text-base">Guardian</span>
         </div>
-        <div class="col-md-4">
-            <div class="card">
-                <div class="card-body">
-                    <h5 class="card-title">Ration Shops</h5>
-                    <p class="card-text">View ration shop information and stock</p>
-                    <a href="{{ url_for('ration_shops') }}" class="btn btn-primary">View Ration Shops</a>
-                </div>
+        <nav class="flex-1 px-3 py-4 space-y-0.5 overflow-y-auto">
+            <a href="{{ url_for('dashboard') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-brand-200/20 text-brand-200 font-semibold text-sm">
+                <span class="msym fill" style="font-size:18px">dashboard</span> Dashboard
+            </a>
+            <a href="{{ url_for('disasters') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/60 hover:text-white hover:bg-white/10 font-medium text-sm transition-colors">
+                <span class="msym" style="font-size:18px">crisis_alert</span> Disasters
+            </a>
+            <a href="{{ url_for('hospitals') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/60 hover:text-white hover:bg-white/10 font-medium text-sm transition-colors">
+                <span class="msym" style="font-size:18px">local_hospital</span> Hospitals
+            </a>
+            <a href="{{ url_for('ration_shops') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/60 hover:text-white hover:bg-white/10 font-medium text-sm transition-colors">
+                <span class="msym" style="font-size:18px">storefront</span> Ration Shops
+            </a>
+            <a href="{{ url_for('volunteers') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/60 hover:text-white hover:bg-white/10 font-medium text-sm transition-colors">
+                <span class="msym" style="font-size:18px">group</span> Volunteers
+            </a>
+            <a href="{{ url_for('emergency_contacts') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/60 hover:text-white hover:bg-white/10 font-medium text-sm transition-colors">
+                <span class="msym" style="font-size:18px">contact_phone</span> Emergency
+            </a>
+            <a href="{{ url_for('resource_requests') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/60 hover:text-white hover:bg-white/10 font-medium text-sm transition-colors">
+                <span class="msym" style="font-size:18px">inventory_2</span> Requests
+            </a>
+        </nav>
+        <div class="px-3 py-4 border-t border-white/10 space-y-0.5">
+            <a href="{{ url_for('add_resource_request') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-brand-200 text-brand-900 font-semibold text-sm hover:bg-brand-300 transition-colors">
+                <span class="msym fill" style="font-size:18px">add_circle</span> New Request
+            </a>
+            <a href="{{ url_for('logout') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/50 hover:text-white hover:bg-white/10 font-medium text-sm transition-colors">
+                <span class="msym" style="font-size:18px">logout</span> Logout
+            </a>
+        </div>
+    </aside>
+
+    <div class="flex-1 md:ml-60 flex flex-col min-h-screen">
+        <header class="bg-white border-b border-rule px-6 py-4 flex items-center justify-between sticky top-0 z-30">
+            <div>
+                <h1 class="font-display font-bold text-xl text-ink">My Dashboard</h1>
+                <p class="text-muted text-xs mt-0.5">Welcome back, {{ current_user.username }}</p>
             </div>
-        </div>
-        <div class="col-md-4">
-            <div class="card">
-                <div class="card-body">
-                    <h5 class="card-title">Volunteers</h5>
-                    <p class="card-text">View volunteer information and availability</p>
-                    <a href="{{ url_for('volunteers') }}" class="btn btn-primary">View Volunteers</a>
-                </div>
+            <a href="{{ url_for('add_resource_request') }}" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-brand-200 text-brand-900 text-sm font-semibold hover:bg-brand-300 transition-colors">
+                <span class="msym fill" style="font-size:16px">add</span> New Request
+            </a>
+        </header>
+
+        <main class="flex-1 p-6 space-y-6">
+            <!-- Quick action cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <a href="{{ url_for('disasters') }}" class="bg-white rounded-2xl border border-rule p-6 hover:border-brand-200 transition-colors group">
+                    <div class="w-12 h-12 rounded-2xl bg-warn/10 flex items-center justify-center mb-4 group-hover:bg-warn/20 transition-colors">
+                        <span class="msym fill text-warn" style="font-size:24px">crisis_alert</span>
+                    </div>
+                    <h3 class="font-display font-semibold text-ink mb-1">Active Disasters</h3>
+                    <p class="text-muted text-sm">View and monitor all ongoing incidents in your area.</p>
+                    <div class="flex items-center gap-1 text-brand-500 text-sm font-medium mt-4">
+                        View feed <span class="msym" style="font-size:16px">arrow_forward</span>
+                    </div>
+                </a>
+                <a href="{{ url_for('hospitals') }}" class="bg-white rounded-2xl border border-rule p-6 hover:border-brand-200 transition-colors group">
+                    <div class="w-12 h-12 rounded-2xl bg-brand-200/30 flex items-center justify-center mb-4 group-hover:bg-brand-200/50 transition-colors">
+                        <span class="msym fill text-brand-700" style="font-size:24px">local_hospital</span>
+                    </div>
+                    <h3 class="font-display font-semibold text-ink mb-1">Hospitals</h3>
+                    <p class="text-muted text-sm">Find nearby medical facilities and check availability.</p>
+                    <div class="flex items-center gap-1 text-brand-500 text-sm font-medium mt-4">
+                        View facilities <span class="msym" style="font-size:16px">arrow_forward</span>
+                    </div>
+                </a>
+                <a href="{{ url_for('resource_requests') }}" class="bg-white rounded-2xl border border-rule p-6 hover:border-brand-200 transition-colors group">
+                    <div class="w-12 h-12 rounded-2xl bg-ok/10 flex items-center justify-center mb-4 group-hover:bg-ok/20 transition-colors">
+                        <span class="msym fill text-ok" style="font-size:24px">inventory_2</span>
+                    </div>
+                    <h3 class="font-display font-semibold text-ink mb-1">My Requests</h3>
+                    <p class="text-muted text-sm">Track the status of your submitted resource requests.</p>
+                    <div class="flex items-center gap-1 text-brand-500 text-sm font-medium mt-4">
+                        Track status <span class="msym" style="font-size:16px">arrow_forward</span>
+                    </div>
+                </a>
+                <a href="{{ url_for('add_volunteer') }}" class="bg-white rounded-2xl border border-rule p-6 hover:border-brand-200 transition-colors group">
+                    <div class="w-12 h-12 rounded-2xl bg-brand-200/30 flex items-center justify-center mb-4 group-hover:bg-brand-200/50 transition-colors">
+                        <span class="msym fill text-brand-700" style="font-size:24px">person_add</span>
+                    </div>
+                    <h3 class="font-display font-semibold text-ink mb-1">Join Volunteers</h3>
+                    <p class="text-muted text-sm">Register yourself or another helper for field and shelter support.</p>
+                    <div class="flex items-center gap-1 text-brand-500 text-sm font-medium mt-4">
+                        Add volunteer <span class="msym" style="font-size:16px">arrow_forward</span>
+                    </div>
+                </a>
             </div>
-        </div>
+
+            <!-- Info row -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <a href="{{ url_for('emergency_contacts') }}" class="bg-ink rounded-2xl p-6 flex items-center gap-5 hover:bg-brand-900 transition-colors group">
+                    <div class="w-14 h-14 rounded-2xl bg-brand-200/20 flex items-center justify-center shrink-0">
+                        <span class="msym fill text-brand-200" style="font-size:28px">contact_phone</span>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-semibold text-white mb-1">Emergency Contacts</h3>
+                        <p class="text-white/50 text-sm">Quick access to fire, police, ambulance and disaster response lines.</p>
+                    </div>
+                </a>
+                <a href="{{ url_for('ration_shops') }}" class="bg-white rounded-2xl border border-rule p-6 flex items-center gap-5 hover:border-brand-200 transition-colors group">
+                    <div class="w-14 h-14 rounded-2xl bg-brand-200/20 flex items-center justify-center shrink-0">
+                        <span class="msym fill text-brand-700" style="font-size:28px">storefront</span>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-semibold text-ink mb-1">Ration Shops</h3>
+                        <p class="text-muted text-sm">Find distribution centers and check current stock levels near you.</p>
+                    </div>
+                </a>
+            </div>
+        </main>
     </div>
-</div>
-{% endblock %} 
+
+</body>
+</html>

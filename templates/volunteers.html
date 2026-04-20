@@ -1,29 +1,162 @@
-{% extends "base.html" %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Volunteers — Guardian</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+    <script>
+        tailwind.config = { theme: { extend: { colors: {
+            brand:{50:'#f0f9fb',100:'#d9eff3',200:'#9ED3DC',300:'#6dbfcc',500:'#2a8fa0',700:'#175460',900:'#0b2830'},
+            ink:'#1A2526',muted:'#5C6E70',soft:'#8FA5A8',rule:'#D8E5E7',bg:'#F4F7F7',
+            warn:'#E07B39',ok:'#3D9B6A',danger:'#C0392B',
+        }, fontFamily:{sans:['Inter','sans-serif'],display:['Space Grotesk','sans-serif']} } } }
+    </script>
+    <style>
+        .msym{font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;font-size:20px;line-height:1;display:inline-block;white-space:nowrap;direction:ltr;-webkit-font-smoothing:antialiased;font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;}
+        .msym.fill{font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;}
+        body{font-family:'Inter',sans-serif;background:#F4F7F7;color:#1A2526;}
+        h1,h2,h3,h4,h5,h6{font-family:'Space Grotesk',sans-serif;}
+        ::-webkit-scrollbar{width:5px;}::-webkit-scrollbar-thumb{background:#9ED3DC;border-radius:3px;}
+        .hover\:bg-white\/10:hover { background-color: rgba(255,255,255,0.10); }
+        .bg-brand-200\/20 { background-color: rgba(158,211,220,0.20); }
+    </style>
+</head>
+<body class="min-h-screen flex overflow-x-hidden">
+    <aside class="w-60 shrink-0 bg-ink min-h-screen flex flex-col fixed left-0 top-0 z-40 hidden md:flex">
+        <div class="px-5 py-5 border-b border-white/10 flex items-center gap-3">
+            <div class="w-8 h-8 rounded-lg bg-brand-200 flex items-center justify-center"><span class="msym fill text-brand-900" style="font-size:16px">crisis_alert</span></div>
+            <span class="font-display font-bold text-white text-base">Guardian</span>
+        </div>
+        <nav class="flex-1 px-3 py-4 space-y-0.5 overflow-y-auto">
+            <a href="{{ url_for('dashboard') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/60 hover:text-white hover:bg-white/10 font-medium text-sm transition-colors"><span class="msym" style="font-size:18px">dashboard</span> Dashboard</a>
+            <a href="{{ url_for('disasters') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/60 hover:text-white hover:bg-white/10 font-medium text-sm transition-colors"><span class="msym" style="font-size:18px">crisis_alert</span> Disasters</a>
+            <a href="{{ url_for('hospitals') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/60 hover:text-white hover:bg-white/10 font-medium text-sm transition-colors"><span class="msym" style="font-size:18px">local_hospital</span> Hospitals</a>
+            <a href="{{ url_for('ration_shops') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/60 hover:text-white hover:bg-white/10 font-medium text-sm transition-colors"><span class="msym" style="font-size:18px">storefront</span> Ration Shops</a>
+            <a href="{{ url_for('volunteers') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-brand-200/20 text-brand-200 font-semibold text-sm"><span class="msym fill" style="font-size:18px">group</span> Volunteers</a>
+            <a href="{{ url_for('emergency_contacts') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/60 hover:text-white hover:bg-white/10 font-medium text-sm transition-colors"><span class="msym" style="font-size:18px">contact_phone</span> Emergency</a>
+            <a href="{{ url_for('resource_requests') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/60 hover:text-white hover:bg-white/10 font-medium text-sm transition-colors"><span class="msym" style="font-size:18px">inventory_2</span> Requests</a>
+        </nav>
+        <div class="px-3 py-4 border-t border-white/10 space-y-0.5">
+            <a href="{{ url_for('logout') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/50 hover:text-white hover:bg-white/10 font-medium text-sm transition-colors"><span class="msym" style="font-size:18px">logout</span> Logout</a>
+        </div>
+    </aside>
 
-{% block content %}
-<div class="container mt-5">
-    <h2>Volunteers</h2>
-    <div class="table-responsive">
-        <table class="table table-striped">
-            <thead>
-                <tr>
-                    <th>Name</th>
-                    <th>Contact</th>
-                    <th>Skills</th>
-                    <th>Availability</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for volunteer in volunteers %}
-                <tr>
-                    <td>{{ volunteer.name }}</td>
-                    <td>{{ volunteer.contact }}</td>
-                    <td>{{ volunteer.skills }}</td>
-                    <td>{{ 'Available' if volunteer.availability else 'Not Available' }}</td>
-                </tr>
+    <div class="flex-1 md:ml-60 flex flex-col min-h-screen">
+        <header class="bg-white border-b border-rule px-6 py-4 flex items-center justify-between sticky top-0 z-30">
+            <div>
+                <h1 class="font-display font-bold text-xl text-ink">Volunteers</h1>
+                <p class="text-muted text-xs mt-0.5">{{ volunteers|length }} registered personnel</p>
+            </div>
+            <div class="flex items-center gap-3">
+                <div class="relative hidden md:block">
+                    <span class="msym absolute left-3 top-1/2 -translate-y-1/2 text-muted" style="font-size:16px">search</span>
+                    <input id="search" type="text" placeholder="Search volunteers…" class="pl-9 pr-4 py-2 rounded-lg border border-rule bg-bg text-sm text-ink focus:outline-none focus:border-brand-300 w-52 transition-all">
+                </div>
+                <select id="filter-avail" class="px-3 py-2 rounded-lg border border-rule bg-white text-sm text-ink focus:outline-none focus:border-brand-300">
+                    <option value="">All</option>
+                    <option value="1">Available</option>
+                    <option value="0">Standby</option>
+                </select>
+                <a href="{{ url_for('add_volunteer') }}" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-ink text-white text-sm font-semibold hover:bg-brand-900 transition-colors">
+                    <span class="msym fill" style="font-size:16px">person_add</span> Add Volunteer
+                </a>
+            </div>
+        </header>
+
+        <main class="flex-1 p-6">
+            {% with messages = get_flashed_messages() %}{% if messages %}{% for m in messages %}
+                <div class="flex items-center gap-3 px-4 py-3 rounded-xl bg-ok/10 border border-ok/20 text-ok text-sm mb-4"><span class="msym fill" style="font-size:18px">check_circle</span> {{ m }}</div>
+            {% endfor %}{% endif %}{% endwith %}
+
+            {% if volunteers %}
+            <div id="grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-5">
+                {% for v in volunteers %}
+                {% set skl = v.skills|lower %}
+                {% if 'medical' in skl or 'medic' in skl or 'nurse' in skl or 'emt' in skl %}
+                    {% set role_icon = 'medical_services' %} {% set role_label = 'Medical' %} {% set role_color = 'text-danger bg-danger/10' %}
+                {% elif 'logistic' in skl or 'supply' in skl or 'transport' in skl %}
+                    {% set role_icon = 'local_shipping' %} {% set role_label = 'Logistics' %} {% set role_color = 'text-warn bg-warn/10' %}
+                {% elif 'rescue' in skl or 'search' in skl or 'engineering' in skl %}
+                    {% set role_icon = 'engineering' %} {% set role_label = 'Field Rescue' %} {% set role_color = 'text-brand-700 bg-brand-200/30' %}
+                {% else %}
+                    {% set role_icon = 'volunteer_activism' %} {% set role_label = 'General' %} {% set role_color = 'text-ok bg-ok/10' %}
+                {% endif %}
+                {% set parts = v.name.split() %}
+                {% set initials = (parts[0][0] ~ (parts[1][0] if parts|length > 1 else ''))|upper %}
+                <div class="vol-card bg-white rounded-2xl border border-rule p-5 flex flex-col hover:border-brand-200 transition-colors"
+                     data-search="{{ (v.name~' '~v.skills~' '~v.contact)|lower }}"
+                     data-avail="{{ '1' if v.availability else '0' }}">
+                    <div class="flex items-start gap-4 mb-4">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-200/20 flex items-center justify-center font-display font-bold text-brand-700 text-lg shrink-0 {% if not v.availability %}opacity-50{% endif %}">
+                            {{ initials }}
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <h3 class="font-display font-semibold text-ink truncate">{{ v.name }}</h3>
+                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full {{ role_color }} text-xs font-semibold mt-1">
+                                <span class="msym fill" style="font-size:12px">{{ role_icon }}</span> {{ role_label }}
+                            </span>
+                        </div>
+                        {% if v.availability %}
+                            <span class="w-2.5 h-2.5 rounded-full bg-ok mt-1.5 shrink-0 animate-pulse"></span>
+                        {% else %}
+                            <span class="w-2.5 h-2.5 rounded-full bg-soft mt-1.5 shrink-0"></span>
+                        {% endif %}
+                    </div>
+                    <div class="space-y-2 text-sm flex-1">
+                        <div class="flex items-center gap-2 text-muted">
+                            <span class="msym" style="font-size:16px">call</span>
+                            <a href="tel:{{ v.contact }}" class="hover:text-brand-500 transition-colors">{{ v.contact }}</a>
+                        </div>
+                        <div class="flex items-start gap-2 text-muted">
+                            <span class="msym shrink-0 mt-0.5" style="font-size:16px">build</span>
+                            <span class="line-clamp-2">{{ v.skills }}</span>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-rule">
+                        {% if v.availability %}
+                        <a href="tel:{{ v.contact }}" class="w-full py-2 rounded-xl bg-brand-200 text-brand-900 text-sm font-semibold text-center flex items-center justify-center gap-2 hover:bg-brand-300 transition-colors">
+                            <span class="msym fill" style="font-size:16px">call</span> Contact
+                        </a>
+                        {% else %}
+                        <div class="w-full py-2 rounded-xl bg-bg text-muted text-sm font-semibold text-center flex items-center justify-center gap-2 cursor-not-allowed">
+                            <span class="msym" style="font-size:16px">schedule</span> On Standby
+                        </div>
+                        {% endif %}
+                        <div class="grid grid-cols-2 gap-2 mt-3">
+                            <a href="{{ url_for('edit_volunteer', id=v.id) }}" class="py-2 rounded-xl border border-rule text-ink text-sm font-semibold text-center hover:bg-bg transition-colors flex items-center justify-center gap-2">
+                                <span class="msym" style="font-size:16px">edit</span> Edit
+                            </a>
+                            <form action="{{ url_for('delete_volunteer', id=v.id) }}" method="POST" onsubmit="return confirm('Delete volunteer {{ v.name }}?');">
+                                <button type="submit" class="w-full py-2 rounded-xl bg-danger/10 text-danger text-sm font-semibold hover:bg-danger/20 transition-colors flex items-center justify-center gap-2">
+                                    <span class="msym" style="font-size:16px">delete</span> Delete
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
                 {% endfor %}
-            </tbody>
-        </table>
+            </div>
+            {% else %}
+            <div class="bg-white rounded-2xl border border-rule py-16 text-center text-muted">No volunteers registered yet.</div>
+            {% endif %}
+        </main>
     </div>
-</div>
-{% endblock %} 
+
+    <script>
+    (function(){
+        var cards=document.querySelectorAll('.vol-card'),search=document.getElementById('search'),favail=document.getElementById('filter-avail');
+        function apply(){
+            var q=(search&&search.value||'').toLowerCase(),av=favail&&favail.value||'';
+            cards.forEach(function(c){
+                var show=(!q||c.dataset.search.includes(q))&&(!av||c.dataset.avail===av);
+                c.style.display=show?'':'none';
+            });
+        }
+        if(search)search.addEventListener('input',apply);
+        if(favail)favail.addEventListener('change',apply);
+    })();
+    </script>
+</body>
+</html>

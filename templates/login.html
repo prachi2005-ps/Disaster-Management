@@ -1,56 +1,143 @@
-{% extends "base.html" %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In — Guardian</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: { 200:'#9ED3DC', 300:'#6dbfcc', 500:'#2a8fa0', 700:'#175460', 900:'#0b2830' },
+                        ink:'#1A2526', muted:'#5C6E70', rule:'#D8E5E7', bg:'#F4F7F7',
+                        warn:'#E07B39', ok:'#3D9B6A', danger:'#C0392B',
+                    },
+                    fontFamily: { sans:['Inter','sans-serif'], display:['Space Grotesk','sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        .msym { font-family:'Material Symbols Rounded'; font-weight:normal; font-style:normal; font-size:20px; line-height:1; display:inline-block; white-space:nowrap; direction:ltr; -webkit-font-smoothing:antialiased; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24; }
+        .msym.fill { font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24; }
+        body { font-family:'Inter',sans-serif; background:#F4F7F7; color:#1A2526; }
+        h1,h2,h3,h4,h5,h6 { font-family:'Space Grotesk',sans-serif; }
+    </style>
+</head>
+<body class="min-h-screen flex">
 
-{% block title %}Login - Disaster Management System{% endblock %}
-
-{% block content %}
-<div class="container mt-5">
-    <div class="row justify-content-center">
-        <div class="col-md-5">
-            <div class="card shadow-lg border-0">
-                <div class="card-header bg-primary text-white text-center py-3">
-                    <h3 class="fw-normal mb-0"><i class="fas fa-leaf me-2"></i>Login</h3>
-                    <p class="small mb-0 mt-1">Access the Disaster Management System</p>
-                </div>
-                <div class="card-body p-4">
-                    <form method="POST">
-                        <div class="mb-4">
-                            <label for="username" class="form-label">Username</label>
-                            <div class="input-group">
-                                <span class="input-group-text"><i class="fas fa-user"></i></span>
-                                <input type="text" class="form-control" id="username" name="username" placeholder="Enter username" required>
-                            </div>
-                        </div>
-                        <div class="mb-4">
-                            <label for="password" class="form-label">Password</label>
-                            <div class="input-group">
-                                <span class="input-group-text"><i class="fas fa-lock"></i></span>
-                                <input type="password" class="form-control" id="password" name="password" placeholder="Enter password" required>
-                            </div>
-                        </div>
-                        <div class="mb-4 form-check">
-                            <input type="checkbox" class="form-check-input" id="rememberMe">
-                            <label class="form-check-label" for="rememberMe">Remember me</label>
-                        </div>
-                        <div class="d-grid gap-2">
-                            <button type="submit" class="btn btn-primary btn-lg">
-                                <i class="fas fa-sign-in-alt me-2"></i>Login
-                            </button>
-                        </div>
-                    </form>
-                </div>
-                <div class="card-footer bg-light text-center py-3">
-                    <div>
-                        <a href="{{ url_for('register') }}" class="text-primary text-decoration-none">Need an account? Sign up!</a>
-                    </div>
-                </div>
+    <!-- Left panel -->
+    <div class="hidden lg:flex w-[420px] shrink-0 bg-ink flex-col justify-between p-12">
+        <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-lg bg-brand-200 flex items-center justify-center">
+                <span class="msym fill text-brand-900" style="font-size:18px">crisis_alert</span>
             </div>
-            
-            <div class="mt-4 text-center">
-                <div class="alert alert-info" role="alert">
-                    <p class="mb-0"><i class="fas fa-info-circle me-2"></i> Default Admin: username: <strong>admin</strong>, password: <strong>admin123</strong></p>
+            <span class="font-display font-bold text-lg text-white tracking-tight">Guardian</span>
+        </div>
+        <div class="space-y-6">
+            <h2 class="font-display font-bold text-3xl text-white leading-tight">Disaster response<br>starts here.</h2>
+            <p class="text-white/50 text-sm leading-relaxed">Secure access to the command center. Coordinate resources, track incidents, and manage field operations.</p>
+            <div class="space-y-3 pt-4">
+                <div class="flex items-center gap-3 text-white/70 text-sm">
+                    <span class="msym fill text-brand-200" style="font-size:18px">check_circle</span>
+                    Real-time incident tracking
+                </div>
+                <div class="flex items-center gap-3 text-white/70 text-sm">
+                    <span class="msym fill text-brand-200" style="font-size:18px">check_circle</span>
+                    Resource request management
+                </div>
+                <div class="flex items-center gap-3 text-white/70 text-sm">
+                    <span class="msym fill text-brand-200" style="font-size:18px">check_circle</span>
+                    Emergency contact directory
                 </div>
             </div>
         </div>
+        <p class="text-white/30 text-xs">© 2025 Guardian Disaster Management</p>
     </div>
-</div>
-{% endblock %} 
+
+    <!-- Right panel -->
+    <div class="flex-1 flex items-center justify-center p-6">
+        <div class="w-full max-w-md">
+            <!-- Mobile logo -->
+            <div class="flex items-center gap-3 mb-10 lg:hidden">
+                <div class="w-9 h-9 rounded-lg bg-brand-200 flex items-center justify-center">
+                    <span class="msym fill text-brand-900" style="font-size:18px">crisis_alert</span>
+                </div>
+                <span class="font-display font-bold text-lg text-ink">Guardian</span>
+            </div>
+
+            <div class="mb-8">
+                <h1 class="font-display font-bold text-3xl text-ink mb-2">Welcome back</h1>
+                <p class="text-muted text-sm">Sign in to access the command center.</p>
+            </div>
+
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="mb-4 flex items-center gap-3 px-4 py-3 rounded-xl bg-danger/10 border border-danger/20 text-danger text-sm">
+                            <span class="msym fill" style="font-size:18px">error</span>
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form method="POST" action="{{ url_for('login') }}" class="space-y-5">
+
+                <!-- Role toggle -->
+                <div>
+                    <label class="block text-sm font-semibold text-ink mb-2">Sign in as</label>
+                    <div class="grid grid-cols-2 gap-2 p-1 bg-bg rounded-xl border border-rule">
+                        <label class="relative cursor-pointer">
+                            <input type="radio" name="role" value="user" class="sr-only peer" checked>
+                            <div class="flex items-center justify-center gap-2 py-2.5 rounded-lg text-sm font-semibold text-muted peer-checked:bg-white peer-checked:text-ink peer-checked:shadow-sm transition-all">
+                                <span class="msym" style="font-size:18px">person</span>
+                                User
+                            </div>
+                        </label>
+                        <label class="relative cursor-pointer">
+                            <input type="radio" name="role" value="admin" class="sr-only peer">
+                            <div class="flex items-center justify-center gap-2 py-2.5 rounded-lg text-sm font-semibold text-muted peer-checked:bg-ink peer-checked:text-white peer-checked:shadow-sm transition-all">
+                                <span class="msym" style="font-size:18px">admin_panel_settings</span>
+                                Admin
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-ink mb-2" for="username">Username</label>
+                    <div class="relative">
+                        <span class="msym absolute left-3.5 top-1/2 -translate-y-1/2 text-muted" style="font-size:18px">person</span>
+                        <input type="text" id="username" name="username" required placeholder="Enter your username"
+                            class="w-full pl-10 pr-4 py-3 rounded-xl border border-rule bg-white text-ink text-sm focus:outline-none focus:border-brand-300 focus:ring-2 focus:ring-brand-200/40 transition-all">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-ink mb-2" for="password">Password</label>
+                    <div class="relative">
+                        <span class="msym absolute left-3.5 top-1/2 -translate-y-1/2 text-muted" style="font-size:18px">lock</span>
+                        <input type="password" id="password" name="password" required placeholder="••••••••"
+                            class="w-full pl-10 pr-4 py-3 rounded-xl border border-rule bg-white text-ink text-sm focus:outline-none focus:border-brand-300 focus:ring-2 focus:ring-brand-200/40 transition-all">
+                    </div>
+                </div>
+                <button type="submit"
+                    class="w-full py-3 rounded-xl bg-ink text-white font-semibold text-sm hover:bg-brand-900 transition-colors flex items-center justify-center gap-2 mt-2">
+                    Sign In
+                    <span class="msym" style="font-size:16px">arrow_forward</span>
+                </button>
+            </form>
+
+            <p class="text-center text-muted text-sm mt-8">
+                Don't have an account?
+                <a href="{{ url_for('register') }}" class="text-brand-500 font-semibold hover:text-brand-700 transition-colors">Request access</a>
+            </p>
+        </div>
+    </div>
+
+</body>
+</html>

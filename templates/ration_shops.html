@@ -1,29 +1,158 @@
-{% extends "base.html" %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ration Shops - Guardian</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+    <script>
+        tailwind.config = { theme: { extend: { colors: {
+            brand:{50:'#f0f9fb',100:'#d9eff3',200:'#9ED3DC',300:'#6dbfcc',500:'#2a8fa0',700:'#175460',900:'#0b2830'},
+            ink:'#1A2526',muted:'#5C6E70',soft:'#8FA5A8',rule:'#D8E5E7',bg:'#F4F7F7',
+            warn:'#E07B39',ok:'#3D9B6A',danger:'#C0392B',
+        }, fontFamily:{sans:['Inter','sans-serif'],display:['Space Grotesk','sans-serif']} } } }
+    </script>
+    <style>
+        .msym{font-family:'Material Symbols Rounded';font-weight:normal;font-style:normal;font-size:20px;line-height:1;display:inline-block;white-space:nowrap;direction:ltr;-webkit-font-smoothing:antialiased;font-variation-settings:'FILL' 0,'wght' 400,'GRAD' 0,'opsz' 24;}
+        .msym.fill{font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 24;}
+        body{font-family:'Inter',sans-serif;background:#F4F7F7;color:#1A2526;}
+        h1,h2,h3,h4,h5,h6{font-family:'Space Grotesk',sans-serif;}
+        ::-webkit-scrollbar{width:5px;}::-webkit-scrollbar-thumb{background:#9ED3DC;border-radius:3px;}
+        dialog::backdrop{background:rgba(26,37,38,0.5);}
+        .hover\:bg-white\/10:hover { background-color: rgba(255,255,255,0.10); }
+        .bg-brand-200\/20 { background-color: rgba(158,211,220,0.20); }
+    </style>
+</head>
+<body class="min-h-screen flex overflow-x-hidden">
+    <aside class="w-60 shrink-0 bg-ink min-h-screen flex flex-col fixed left-0 top-0 z-40 hidden md:flex">
+        <div class="px-5 py-5 border-b border-white/10 flex items-center gap-3">
+            <div class="w-8 h-8 rounded-lg bg-brand-200 flex items-center justify-center"><span class="msym fill text-brand-900" style="font-size:16px">crisis_alert</span></div>
+            <span class="font-display font-bold text-white text-base">Guardian</span>
+        </div>
+        <nav class="flex-1 px-3 py-4 space-y-0.5 overflow-y-auto">
+            <a href="{{ url_for('dashboard') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/60 hover:text-white hover:bg-white/10 font-medium text-sm transition-colors"><span class="msym" style="font-size:18px">dashboard</span> Dashboard</a>
+            <a href="{{ url_for('disasters') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/60 hover:text-white hover:bg-white/10 font-medium text-sm transition-colors"><span class="msym" style="font-size:18px">crisis_alert</span> Disasters</a>
+            <a href="{{ url_for('hospitals') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/60 hover:text-white hover:bg-white/10 font-medium text-sm transition-colors"><span class="msym" style="font-size:18px">local_hospital</span> Hospitals</a>
+            <a href="{{ url_for('ration_shops') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-brand-200/20 text-brand-200 font-semibold text-sm"><span class="msym fill" style="font-size:18px">storefront</span> Ration Shops</a>
+            <a href="{{ url_for('volunteers') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/60 hover:text-white hover:bg-white/10 font-medium text-sm transition-colors"><span class="msym" style="font-size:18px">group</span> Volunteers</a>
+            <a href="{{ url_for('emergency_contacts') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/60 hover:text-white hover:bg-white/10 font-medium text-sm transition-colors"><span class="msym" style="font-size:18px">contact_phone</span> Emergency</a>
+            <a href="{{ url_for('resource_requests') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/60 hover:text-white hover:bg-white/10 font-medium text-sm transition-colors"><span class="msym" style="font-size:18px">inventory_2</span> Requests</a>
+        </nav>
+        <div class="px-3 py-4 border-t border-white/10 space-y-0.5">
+            <a href="{{ url_for('logout') }}" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/50 hover:text-white hover:bg-white/10 font-medium text-sm transition-colors"><span class="msym" style="font-size:18px">logout</span> Logout</a>
+        </div>
+    </aside>
 
-{% block content %}
-<div class="container mt-5">
-    <h2>Ration Shops</h2>
-    <div class="table-responsive">
-        <table class="table table-striped">
-            <thead>
-                <tr>
-                    <th>Name</th>
-                    <th>Location</th>
-                    <th>Stock</th>
-                    <th>Contact</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for shop in shops %}
-                <tr>
-                    <td>{{ shop.name }}</td>
-                    <td>{{ shop.location }}</td>
-                    <td>{{ shop.stock }}</td>
-                    <td>{{ shop.contact }}</td>
-                </tr>
+    <div class="flex-1 md:ml-60 flex flex-col min-h-screen">
+        <header class="bg-white border-b border-rule px-6 py-4 flex items-center justify-between sticky top-0 z-30">
+            <div>
+                <h1 class="font-display font-bold text-xl text-ink">Ration Shops</h1>
+                <p class="text-muted text-xs mt-0.5">Distribution network status</p>
+            </div>
+            <div class="flex items-center gap-3">
+                <div class="relative hidden md:block">
+                    <span class="msym absolute left-3 top-1/2 -translate-y-1/2 text-muted" style="font-size:16px">search</span>
+                    <input id="search" type="text" placeholder="Search shops..." class="pl-9 pr-4 py-2 rounded-lg border border-rule bg-bg text-sm text-ink focus:outline-none focus:border-brand-300 w-52 transition-all">
+                </div>
+                <a href="{{ url_for('add_ration_shop') }}" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-ink text-white text-sm font-semibold hover:bg-brand-900 transition-colors">
+                    <span class="msym fill" style="font-size:16px">add</span> Add Ration Shop
+                </a>
+            </div>
+        </header>
+
+        <main class="flex-1 p-6 space-y-6">
+            {% with messages = get_flashed_messages() %}{% if messages %}{% for m in messages %}
+                <div class="flex items-center gap-3 px-4 py-3 rounded-xl bg-ok/10 border border-ok/20 text-ok text-sm"><span class="msym fill" style="font-size:18px">check_circle</span> {{ m }}</div>
+            {% endfor %}{% endif %}{% endwith %}
+
+            {% set critical_shops = shops|selectattr('stock', 'lt', 30)|list if shops else [] %}
+            {% if critical_shops|length > 0 %}
+            <div class="flex items-start gap-4 px-5 py-4 rounded-2xl bg-danger/10 border border-danger/20">
+                <span class="msym fill text-danger shrink-0 mt-0.5" style="font-size:22px">warning</span>
+                <div>
+                    <p class="font-semibold text-ink text-sm">{{ critical_shops|length }} shop(s) at critical stock level</p>
+                    <p class="text-muted text-xs mt-0.5">Stock below 30 units - reroute supplies immediately.</p>
+                </div>
+            </div>
+            {% endif %}
+
+            {% if shops %}
+            <div id="cards" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+                {% for s in shops %}
+                {% if s.stock < 30 %}{% set tier_label='Critical Stock' %}{% set bar_cls='bg-danger' %}{% set badge_cls='bg-danger/10 text-danger' %}
+                {% elif s.stock < 70 %}{% set tier_label='Low Stock' %}{% set bar_cls='bg-warn' %}{% set badge_cls='bg-warn/10 text-warn' %}
+                {% else %}{% set tier_label='Well Stocked' %}{% set bar_cls='bg-ok' %}{% set badge_cls='bg-ok/10 text-ok' %}{% endif %}
+                {% set stock_pct = [s.stock, 100]|min %}
+                <div class="shop-card bg-white rounded-2xl border border-rule overflow-hidden hover:border-brand-200 transition-colors"
+                     data-search="{{ (s.name~' '~s.location~' '~s.contact)|lower }}">
+                    <div class="h-1 {{ bar_cls }}"></div>
+                    <div class="p-5">
+                        <div class="flex items-start justify-between mb-4">
+                            <div>
+                                <h3 class="font-display font-semibold text-ink">{{ s.name }}</h3>
+                                <p class="text-muted text-xs mt-0.5 flex items-center gap-1">
+                                    <span class="msym" style="font-size:14px">location_on</span> {{ s.location }}
+                                </p>
+                            </div>
+                            <span class="px-2 py-1 rounded-full {{ badge_cls }} text-xs font-bold shrink-0">{{ tier_label }}</span>
+                        </div>
+
+                        <div class="mb-4">
+                            <div class="flex justify-between text-xs text-muted mb-1.5">
+                                <span>Stock level</span>
+                                <span class="font-semibold text-ink">{{ s.stock }} units</span>
+                            </div>
+                            <div class="h-2 bg-bg rounded-full overflow-hidden">
+                                <div class="h-full rounded-full {{ bar_cls }}" style="width:{{ stock_pct }}%"></div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-2 text-sm text-muted mb-4">
+                            <span class="msym" style="font-size:16px">call</span>
+                            {{ s.contact }}
+                        </div>
+
+                        <button onclick="document.getElementById('sdlg-{{ s.id }}').showModal()"
+                            class="w-full py-2 rounded-xl border border-rule text-ink text-xs font-semibold hover:bg-bg transition-colors">
+                            View Details
+                        </button>
+                    </div>
+                </div>
                 {% endfor %}
-            </tbody>
-        </table>
+            </div>
+            {% else %}
+            <div class="bg-white rounded-2xl border border-rule py-16 text-center text-muted">No ration shops registered yet.</div>
+            {% endif %}
+        </main>
     </div>
-</div>
-{% endblock %} 
+
+    {% for s in shops %}
+    <dialog id="sdlg-{{ s.id }}" class="rounded-2xl border border-rule shadow-xl p-0 w-full max-w-sm bg-white">
+        <div class="p-6">
+            <div class="flex items-start justify-between mb-4">
+                <h3 class="font-display font-bold text-ink">{{ s.name }}</h3>
+                <button onclick="this.closest('dialog').close()" class="p-1.5 rounded-lg text-muted hover:bg-bg transition-colors"><span class="msym" style="font-size:20px">close</span></button>
+            </div>
+            <dl class="space-y-3 text-sm">
+                <div class="flex gap-3"><dt class="text-muted w-24 shrink-0">Location</dt><dd class="text-ink font-medium">{{ s.location }}</dd></div>
+                <div class="flex gap-3"><dt class="text-muted w-24 shrink-0">Contact</dt><dd class="text-ink font-medium">{{ s.contact }}</dd></div>
+                <div class="flex gap-3"><dt class="text-muted w-24 shrink-0">Stock</dt><dd class="text-ink font-medium">{{ s.stock }} units</dd></div>
+            </dl>
+            <button onclick="this.closest('dialog').close()" class="mt-6 w-full py-2.5 rounded-xl border border-rule text-ink text-sm font-semibold hover:bg-bg transition-colors">Close</button>
+        </div>
+    </dialog>
+    {% endfor %}
+
+    <script>
+    (function(){
+        var cards=document.querySelectorAll('.shop-card'),search=document.getElementById('search');
+        function apply(){
+            var q=(search&&search.value||'').toLowerCase();
+            cards.forEach(function(c){c.style.display=(!q||c.dataset.search.includes(q))?'':'none';});
+        }
+        if(search)search.addEventListener('input',apply);
+    })();
+    </script>
+</body>
+</html>
